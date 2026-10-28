@@ -11,8 +11,7 @@
       "https://mumbai-edge.smartplaytv.in/ABPMajha/index.m3u8",
       "https://cdn.pishow.tv/ott/live/471/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "JaiMaharashtra.in",
@@ -24,8 +23,7 @@
     "streams": [
       "https://d1msejlow1t3l4.cloudfront.net/fta/jaimaharashtra/playlist.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "LokshahiNews.in",
@@ -37,8 +35,7 @@
     "streams": [
       "https://mumt05.tangotv.in/87NeALx2LOKSAAHI/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NDTVMarathi.in",
@@ -50,8 +47,7 @@
     "streams": [
       "https://web-ndtv-marathi.akamaized.net/hls/live/2110470/ndtvmarathi/master_1.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NewsMarathi24x7.in",
@@ -63,8 +59,7 @@
     "streams": [
       "https://live1.ottlive.co.in/newsmarathi/newsmarathi/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "News18Marathi.in",
@@ -76,8 +71,7 @@
     "streams": [
       "https://n18syndication.akamaized.net/bpk-tv/News18_Lokmat_NW18_MOB/output01/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "PudhariNews.in",
@@ -89,8 +83,7 @@
     "streams": [
       "https://streams.tangotv.in/PUDHARINEWS/ORIGIN/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "TV9Marathi.in",
@@ -105,8 +98,7 @@
       "https://mumbai-edge.smartplaytv.in/TV9Marathi/index.m3u8",
       "https://cdn.pishow.tv/ott/live/2/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "TopNewsMarathi.in",
@@ -118,8 +110,7 @@
     "streams": [
       "https://live1.ottlive.co.in/topnewsmarathi/topnewsmarathi/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "Zee24Taas.in",
@@ -132,8 +123,7 @@
       "https://dgrvlduwztkd4.cloudfront.net/index_5.m3u8",
       "https://streams.tangotv.in/ZEE24TAAS/ORIGIN/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "SaamTV.in",
@@ -146,8 +136,7 @@
       "https://streams.tangotv.in/SAAMTV/ORIGIN/index.m3u8",
       "https://cdn.pishow.tv/ott/live/437/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "22ScopeNews.in",
@@ -159,8 +148,7 @@
     "streams": [
       "https://thelegitpro.in/HDlive/22scope/index.fmp4.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "ABPGanga.in",
@@ -172,8 +160,7 @@
     "streams": [
       "https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ganga-livetv/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "ABPNews.in",
@@ -189,8 +176,7 @@
       "https://mumbai-edge.smartplaytv.in/ABPNews/index.m3u8",
       "https://cdn.pishow.tv/ott/live/1057/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "ANBNews.in",
@@ -203,8 +189,7 @@
       "https://server.livelegitpro.in:9899/anbnews/anbnews/index.m3u8",
       "https://mumt05.tangotv.in/87NeALx2ANBNEWSNATIONAL/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "APN.in",
@@ -217,8 +202,7 @@
       "https://mumt01.tangotv.in/O5aw8Zn3APN/index.m3u8",
       "https://d1msejlow1t3l4.cloudfront.net/fta/apnnews/playlist.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "AajKiKhabar.in",
@@ -231,8 +215,7 @@
       "https://stream.ottlive.co.in/aajkikhabar/index.m3u8",
       "https://mumt04.tangotv.in/m18aqlK4AAJKIKHABAR/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "AajTak.in",
@@ -249,8 +232,7 @@
       "https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_404p/chunks.m3u8",
       "https://livehub-voidnet.onrender.com/cluster/streamcore/in/AAJTAK_REDIS.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "AmarUjala.in",
@@ -262,8 +244,7 @@
     "streams": [
       "https://amarujala.ottlive.co.in/amarujala/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "ArgusNews.in",
@@ -276,8 +257,7 @@
       "https://mumt05.tangotv.in/87NeALx2ARGUSNEWS/index.m3u8",
       "https://stream.ottlive.co.in/argus/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "AsianNews.in",
@@ -289,8 +269,7 @@
     "streams": [
       "https://stream.ottlive.co.in/asiannews/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "AwaazIndiaTV.in",
@@ -302,8 +281,7 @@
     "streams": [
       "https://awaazindia.livebox.co.in/AwaazIndaTVhls/Live.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "BansalNews.in",
@@ -317,8 +295,7 @@
       "https://mumt07.tangotv.in/zHjX9OFlBANSALNEWS/index.m3u8",
       "https://d1msejlow1t3l4.cloudfront.net/fta/bansalnews/playlist.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "BharatSamachar.in",
@@ -333,8 +310,7 @@
       "https://mumt03.tangotv.in/Dsly5z3HBHARATSAMACHAR/index.m3u8",
       "https://tvsen3.aynaott.com/m94BZDYb/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "BharatUpdate.in",
@@ -346,8 +322,7 @@
     "streams": [
       "https://cdn.pishow.tv/ott/live/339/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "Bharat24.in",
@@ -361,8 +336,7 @@
       "https://cdn.ottlive.co.in/bharat24/index.m3u8",
       "https://mumt06.tangotv.in/qYyB8fXVBHARAT24/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "CnewsBharat.in",
@@ -374,8 +348,7 @@
     "streams": [
       "https://legitpro.co.in/cnews/cnews/index.fmp4.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "DDNews.in",
@@ -389,8 +362,7 @@
       "https://mumbai-edge.smartplaytv.in/DDNews/index.m3u8",
       "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/0811cd8c37ca4c409d5385a6cd2fa18b/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "EkamraBharatOdia.in",
@@ -402,8 +374,7 @@
     "streams": [
       "https://live.ekamraott.com/bharat/bharat/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "FirstIndiaNews.in",
@@ -416,8 +387,7 @@
       "https://xlbor37ydvaj-hls-live.wmncdn.net/firstindianewstv1/live.stream/index.m3u8",
       "https://mumt03.tangotv.in/Dsly5z3H1STINDIANEWS/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "GoodNewsToday.in",
@@ -430,8 +400,7 @@
       "https://aajtaklive.vgcdn.net/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/3196cced-ce29-4219-9809-f07ccdaa02b9/vglive-sk-848805/master.m3u8",
       "https://cc-89m9zu7a2upfe.akamaized.net/hls/live/2016145/gnt/gntlive/playlist.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "HNN24x7.in",
@@ -443,8 +412,7 @@
     "streams": [
       "https://ott.livelegitpro.in:9899/hnnnews/hnnnews/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "HindiKhabar.in",
@@ -459,8 +427,7 @@
       "https://stream.ottlive.co.in/hindikhabar/index.m3u8",
       "https://tvsen7.aynaott.com/HindiKhabar/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "IBC24.in",
@@ -473,8 +440,7 @@
       "https://mumt05.tangotv.in/87NeALx2IBC24/index.m3u8",
       "https://mumt03.tangotv.in/Dsly5z3HC10/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "INH24x7.in",
@@ -487,8 +453,7 @@
       "https://d1msejlow1t3l4.cloudfront.net/fta/inh24x7/playlist.m3u8",
       "https://7epd6o8edk9b-hls-live.wmncdn.net/inh24/live.stream/playlist.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "IndiaDailyLive.in",
@@ -500,8 +465,7 @@
     "streams": [
       "https://indiadaily.ottlive.co.in/indiadailylive/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "IndiaTV.in",
@@ -514,8 +478,7 @@
       "https://pl-indiatvnews.akamaized.net/out/v1/db79179b608641ceaa5a4d0dd0dca8da/index.m3u8",
       "https://streams.tangotv.in/INDIATV/ORIGIN/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "IndiaTVAapKiAdalat.in",
@@ -527,8 +490,7 @@
     "streams": [
       "https://amg01550-amg01550c6-samsung-in-4679.playouts.now.amagi.tv/playlist/amg01550-indiatvfast-indiatvakasamsung-samsungin/playlist.m3u8"
     ],
-    "category": "news",
-    "provider": "Samsung TV+"
+    "category": "news"
   },
   {
     "id": "IndiaTVSpeedNews.in",
@@ -541,8 +503,7 @@
       "https://cc-lyf4c0hwzg5dd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lyf4c0hwzg5dd/v1/vglive-sk-479089/main.m3u8",
       "https://cc-lyf4c0hwzg5dd.akamaized.net/v1/vglive-sk-479089/main.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "IndiaVoice.in",
@@ -555,8 +516,7 @@
       "https://d1msejlow1t3l4.cloudfront.net/fta/indiavoice/playlist.m3u8",
       "https://mumt04.tangotv.in/m18aqlK4INDIAVOICE/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "JantaTV.in",
@@ -568,8 +528,7 @@
     "streams": [
       "https://live.jswk.online/IK_RTPM/live/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "JantantraTV.in",
@@ -582,8 +541,7 @@
       "https://mumt05.tangotv.in/87NeALx2JANTANTRA/index.m3u8",
       "https://d1msejlow1t3l4.cloudfront.net/fta/jantantratv/playlist.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "KNewsIndia.in",
@@ -596,8 +554,7 @@
       "https://mumt07.tangotv.in/zHjX9OFlKNEWSINDIA/index.m3u8",
       "https://legitpro.co.in/knews/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "KBCNews.in",
@@ -609,8 +566,7 @@
     "streams": [
       "https://stream.ottlive.co.in/kbcnews/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "KBPTimes.in",
@@ -622,8 +578,7 @@
     "streams": [
       "https://kbpnews.cloud/Kbptimes/Kbptimeslive/video.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "Kadak.in",
@@ -635,8 +590,7 @@
     "streams": [
       "https://n18syndication.akamaized.net/bpk-tv/Kadak_NW18_MOB/output01/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "KashishNews.in",
@@ -649,8 +603,7 @@
       "https://server.thelegitpro.in/kashishnews/kashishnews/index.m3u8",
       "https://d1msejlow1t3l4.cloudfront.net/fta/kashishnews/playlist.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "KhabarFast.in",
@@ -662,8 +615,7 @@
     "streams": [
       "https://mumt04.tangotv.in/m18aqlK4KHABARFAST/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "KhabrainAbhiTak.in",
@@ -676,8 +628,7 @@
       "https://d1msejlow1t3l4.cloudfront.net/fta/khabreinabhitak/playlist.m3u8",
       "https://mumt05.tangotv.in/87NeALx2KHABRAINABHITAK/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "LiveTimes.in",
@@ -690,8 +641,7 @@
       "https://stream.ottlive.co.in/livetimetv/index.m3u8",
       "https://mumt01.tangotv.in/O5aw8Zn3LIVETIMES/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NDTVIndia.in",
@@ -706,8 +656,7 @@
       "https://mumbai-edge.smartplaytv.in/NDTVIndia/index.m3u8",
       "https://cdn.pishow.tv/ott/live/299/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NDTVMadhyaPradeshChhattisgarh.in",
@@ -720,8 +669,7 @@
       "https://ndtvregional.akamaized.net/hls/live/2102726-b/ndtvmpcg/master_1.m3u8",
       "https://cdn.pishow.tv/ott/live/1488/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NDTVRajasthan.in",
@@ -734,8 +682,7 @@
       "https://ndtvregional.akamaized.net/hls/live/2102726-b/ndtvraj/master_1.m3u8",
       "https://cdn.pishow.tv/ott/live/1489/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NENews.in",
@@ -747,8 +694,7 @@
     "streams": [
       "https://mumt05.tangotv.in/87NeALx2NENEWS/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NSC9News.in",
@@ -760,8 +706,7 @@
     "streams": [
       "https://legitpro.co.in/nsc9/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NagalandTV.in",
@@ -773,8 +718,7 @@
     "streams": [
       "https://mumt06.tangotv.in/qYyB8fXVNAGALANDTV/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NationNews.in",
@@ -786,8 +730,7 @@
     "streams": [
       "https://server.playontv.in/nationnews/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "News1India.in",
@@ -801,8 +744,7 @@
       "https://mumt07.tangotv.in/zHjX9OFlNEWS1INDIA/index.m3u8",
       "https://tvsen6.aynaott.com/TaVfw58T/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "News24.in",
@@ -819,8 +761,7 @@
       "https://streams.tangotv.in/NEWS24/ORIGIN/index.m3u8",
       "https://cdn.pishow.tv/ott/live/253/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "News24MPChhattisgarh.in",
@@ -832,8 +773,7 @@
     "streams": [
       "https://mumt04.tangotv.in/m18aqlK4NEWS24MPCG/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NewsDaily24.in",
@@ -845,8 +785,7 @@
     "streams": [
       "https://mumt01.tangotv.in/O5aw8Zn3NEWSDAILY24/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NewsIndia24x7.in",
@@ -858,8 +797,7 @@
     "streams": [
       "https://cdn.pishow.tv/ott/live/273/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NewsLeader.in",
@@ -871,8 +809,7 @@
     "streams": [
       "https://stream.ottlive.co.in/newsleader/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NewsNation.in",
@@ -886,8 +823,7 @@
       "https://cdn.pishow.tv/ott/live/1493/master.m3u8",
       "https://streams.tangotv.in/NEWSNATION/ORIGIN/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NewsNation81.in",
@@ -899,8 +835,7 @@
     "streams": [
       "https://live.newsnation81.com/newsnation81/newsnation81/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NewsStateMPCHG.in",
@@ -912,8 +847,7 @@
     "streams": [
       "https://jmp2.uk/stvp-IN4000012ML"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NewsStateUPUK.in",
@@ -925,8 +859,7 @@
     "streams": [
       "https://jmp2.uk/stvp-IN3000846P"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "News18BiharJharkhand.in",
@@ -938,8 +871,7 @@
     "streams": [
       "https://n18syndication.akamaized.net/bpk-tv/News18_Bihar_Jharkhand_NW18_MOB/output01/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "News18DelhiNCRJK.in",
@@ -951,8 +883,7 @@
     "streams": [
       "https://n18syndication.akamaized.net/bpk-tv/News18_JKLH_NW18_MOB/output01/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "News18India.in",
@@ -964,8 +895,7 @@
     "streams": [
       "https://n18syndication.akamaized.net/bpk-tv/News18_India_NW18_MOB/output01/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "News18MadhyaPradeshChhattisgarh.in",
@@ -977,8 +907,7 @@
     "streams": [
       "https://n18syndication.akamaized.net/bpk-tv/News18_MP_Chhattisgarh_NW18_MOB/output01/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "News18PunjabHaryanaHimachal.in",
@@ -990,8 +919,7 @@
     "streams": [
       "https://n18syndication.akamaized.net/bpk-tv/News18_Punjab_Haryana_HP_NW18_MOB/output01/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "News18Rajasthan.in",
@@ -1003,8 +931,7 @@
     "streams": [
       "https://n18syndication.akamaized.net/bpk-tv/News18_Rajasthan_NW18_MOB/output01/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "News18UttarPradeshUttarakhand.in",
@@ -1016,8 +943,7 @@
     "streams": [
       "https://n18syndication.akamaized.net/bpk-tv/News18_UP_Uttarakhand_NW18_MOB/output01/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "OnlyBharat.in",
@@ -1029,8 +955,7 @@
     "streams": [
       "https://mumt07.tangotv.in/zHjX9OFlONLYBHARAT/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "PrimeNews.in",
@@ -1044,8 +969,7 @@
       "https://stream.ottlive.co.in/primenews/index.m3u8",
       "https://cdn.pishow.tv/ott/live/1027/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "PrudentMedia.in",
@@ -1057,8 +981,7 @@
     "streams": [
       "https://prudentmcdn.rixcast.com/prudentm.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "RepublicBharat.in",
@@ -1073,8 +996,7 @@
       "https://cdn.pishow.tv/ott/live/1053/master.m3u8",
       "https://streams.tangotv.in/REPUBLICBHARAT/ORIGIN/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "SachBedhadak.in",
@@ -1086,8 +1008,7 @@
     "streams": [
       "https://sbnews.nexcdn.online/sbnews/live/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "SadhnaNewsMadhyaPradeshChhattisgarh.in",
@@ -1099,8 +1020,7 @@
     "streams": [
       "https://mumt04.tangotv.in/m18aqlK4SADHNEWSPMRAJ/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "SadhnaPlusNews.in",
@@ -1112,8 +1032,7 @@
     "streams": [
       "https://6n3yow8pl9ok-hls-live.5centscdn.com/sadhananewstv/live.stream/playlist.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "SahanaNews.in",
@@ -1125,8 +1044,7 @@
     "streams": [
       "https://mumt03.tangotv.in/Dsly5z3HSAHANANEWS/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "SamacharPlus24x7.in",
@@ -1138,8 +1056,7 @@
     "streams": [
       "https://mumt05.tangotv.in/87NeALx2VERTENTSAMACHARPLUS/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "SudarshanNews.in",
@@ -1154,8 +1071,7 @@
       "https://cdn.pishow.tv/ott/live/1516/master.m3u8",
       "https://streams.tangotv.in/SUDARSHANNEWS/ORIGIN/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "SwadeshNews.in",
@@ -1168,8 +1084,7 @@
       "https://mumt03.tangotv.in/Dsly5z3HSWADESHNEWS/index.m3u8",
       "https://cdn.pishow.tv/ott/live/465/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "SwarajExpressSMBC.in",
@@ -1181,8 +1096,7 @@
     "streams": [
       "https://d1msejlow1t3l4.cloudfront.net/fta/swarajexpresssmbc/playlist.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "TNPNews.in",
@@ -1194,8 +1108,7 @@
     "streams": [
       "https://server.thelegitpro.in/tnpnews/tnpnews/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "TV27News.in",
@@ -1207,8 +1120,7 @@
     "streams": [
       "https://mumt04.tangotv.in/m18aqlK4TV27/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "TV30India.in",
@@ -1220,8 +1132,7 @@
     "streams": [
       "https://stream.tv30bharat.com/hls/shree/bhattji.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "TV45.in",
@@ -1233,8 +1144,7 @@
     "streams": [
       "https://server.livelegitpro.in/bnews24/bnews24/video.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "TV7Bharat.in",
@@ -1246,8 +1156,7 @@
     "streams": [
       "https://stream.ottlive.co.in/tv7bharat/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "TV9Bharatvarsh.in",
@@ -1261,8 +1170,7 @@
       "https://vg-tv9yupp.vgcdn.net/vglive-sk-468570/v1/019dfce4b3371ea55784752988544/019dfce515ea1ea540a871e333259/main.m3u8",
       "https://streams.tangotv.in/TV9BHARATVARSH/ORIGIN/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "TheVoiceTV.in",
@@ -1274,8 +1182,7 @@
     "streams": [
       "https://legitpro.co.in/thevoicetv/thevoicetv/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "TimesNowNavbharat.in",
@@ -1291,8 +1198,7 @@
       "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/a5ee7c4e7a2a4b15a22a3bcf523b9776/index.m3u8",
       "https://yupprestreamliveus.akamaized.net/v1/vglive-sk-717514/main.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "UPNOW.in",
@@ -1304,8 +1210,7 @@
     "streams": [
       "http://45.122.122.61:8080/UPNOW/video.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "VIPNews.in",
@@ -1317,8 +1222,7 @@
     "streams": [
       "https://live.vipnews24x7.co.in/vipnews24x7/d0dbe915091d400bd8ee7f27f0791303.sdp/playlist.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "VistaarNews.in",
@@ -1331,8 +1235,7 @@
       "https://stream.ottlive.co.in/vistaartv/index.m3u8",
       "https://vistaarnews.com/livetv-stream/test.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "ZeeBharat.in",
@@ -1345,8 +1248,7 @@
       "https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zeehindustan/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/96bbab12-582e-4540-af70-510ab6824581/main.m3u8",
       "https://mumt03.tangotv.in/Dsly5z3HZEEBHARAT/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "ZeeDelhiNCRHaryana.in",
@@ -1358,8 +1260,7 @@
     "streams": [
       "https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zeedelhincr/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/cc483a15-1b39-4642-872d-5d08d362ed01/main.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "ZeeMadhyaPradeshChhattisgarh.in",
@@ -1371,8 +1272,7 @@
     "streams": [
       "https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zeemadhyachhattisgarh/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/2ab17056-6187-4f0e-a34d-f436ac479d6c/main.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "ZeeNews.in",
@@ -1387,8 +1287,7 @@
       "https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zeenews/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/8744f9fb-d696-4204-9795-5215ad930c39/main.m3u8",
       "https://mumt07.tangotv.in/zHjX9OFlZEENEWS/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "ZeeRajasthan.in",
@@ -1400,8 +1299,7 @@
     "streams": [
       "https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zeerajashthannews/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/8e864b9a-1681-41a0-99a6-387490bc5b24/main.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "ZeeUttarPradeshUttarakhand.in",
@@ -1414,8 +1312,7 @@
       "https://duw35ict5q7th.cloudfront.net/index_3.m3u8",
       "https://mumt07.tangotv.in/zHjX9OFlZEEUPUK/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "BTTV.in",
@@ -1427,8 +1324,7 @@
     "streams": [
       "https://feeds.intoday.in/bttv/itgd.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "CNNNews18.in",
@@ -1440,8 +1336,7 @@
     "streams": [
       "https://n18syndication.akamaized.net/bpk-tv/CNN_News18_NW18_MOB/output01/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "CVREnglish.in",
@@ -1455,8 +1350,7 @@
       "https://mumbai-edge.smartplaytv.in/CVREnglishNews/index.m3u8",
       "https://cdn.pishow.tv/ott/live/425/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "HornbillTV.in",
@@ -1469,8 +1363,7 @@
       "https://d1msejlow1t3l4.cloudfront.net/fta/hornbilltv/playlist.m3u8",
       "https://mumt01.tangotv.in/O5aw8Zn3HORNBILLTV/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "IndiaAhead.in",
@@ -1483,8 +1376,7 @@
       "https://mumt05.tangotv.in/87NeALx2INDIAAHEAD/index.m3u8",
       "https://cdn.pishow.tv/ott/live/269/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "IndiaToday.in",
@@ -1500,8 +1392,7 @@
       "https://d1rc86nwwc9fag.cloudfront.net/vglive-sk-293160/master.m3u8",
       "https://livehub-voidnet.onrender.com/cluster/streamcore/in/INDIATODAY_StreamOrchestrator.m3u8"
     ],
-    "category": "news",
-    "provider": "FAST TV"
+    "category": "news"
   },
   {
     "id": "IndywoodTV.in",
@@ -1513,8 +1404,7 @@
     "streams": [
       "https://43wrzjnpqoxe-hls-live.wmncdn.net/indywood/indywoodtv/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "MediBizTV.in",
@@ -1526,8 +1416,7 @@
     "streams": [
       "https://43wrzjnpqoxe-hls-live.wmncdn.net/marinebiztvlive/marinebiztvlive/playlist.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "MirrorNow.in",
@@ -1541,8 +1430,7 @@
       "https://pubads.g.doubleclick.net/ssai/event/DXkHhH2QSnma-HnE3QJqlA/master.m3u8",
       "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/MirrorNow.m3u8"
     ],
-    "category": "news",
-    "provider": "FAST TV"
+    "category": "news"
   },
   {
     "id": "NDTV24x7.in",
@@ -1555,8 +1443,7 @@
       "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/NDTV24x7.m3u8",
       "https://ndtv24x7elemarchana.akamaized.net/hls/live/2003678/ndtv24x7/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "News9Live.in",
@@ -1571,8 +1458,7 @@
       "https://mumt01.tangotv.in/O5aw8Zn3NEWS9/index.m3u8",
       "https://mumbai-edge.smartplaytv.in/News9/index.m3u8"
     ],
-    "category": "news",
-    "provider": "FAST TV"
+    "category": "news"
   },
   {
     "id": "NewsX.in",
@@ -1585,8 +1471,7 @@
       "https://mumt01.tangotv.in/O5aw8Zn3NEWSX/index.m3u8",
       "https://mumbai-edge.smartplaytv.in/NewsX/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NewsXWorld.in",
@@ -1598,8 +1483,7 @@
     "streams": [
       "https://mumt03.tangotv.in/Dsly5z3HNEWSXWORLD/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NortheastLive.in",
@@ -1612,8 +1496,7 @@
       "https://server.thelegitpro.in/northeastlive/northeastlive/index.fmp4.m3u8",
       "https://mumt01.tangotv.in/O5aw8Zn3NORTHEASTLIVE/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "RTIndia.in",
@@ -1626,8 +1509,7 @@
       "https://rt-india.rttv.com/dvr/rtindia/playlist.m3u8",
       "https://mumbai-edge.smartplaytv.in/RTIndia/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "RepublicTV.in",
@@ -1643,8 +1525,7 @@
       "https://cdn.pishow.tv/ott/live/271/master.m3u8",
       "https://streams.tangotv.in/REPUBLICTV/ORIGIN/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Samsung TV+"
+    "category": "news"
   },
   {
     "id": "TOIGlobal.in",
@@ -1656,8 +1537,7 @@
     "streams": [
       "https://live.sli.ke/live/npnhm84gz9/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "TimesNow.in",
@@ -1669,8 +1549,7 @@
     "streams": [
       "https://dztlhgid9me95.cloudfront.net/live-tv/Vidgyor/timesnow/timesnow_master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "WION.in",
@@ -1690,8 +1569,7 @@
       "https://raw.githubusercontent.com/Alstruit/adaptive-streams/alstruit-10_23_in/streams/in/WION.in.m3u8",
       "http://vg-zeefta.akamaized.net/ptnr-yupptv/title-wion/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/20c3c0d9-0256-43fe-bca6-70fdd490b957/main.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "ShemarooMarathiBana.in",
@@ -1704,8 +1582,7 @@
     "streams": [
       "https://airtelapp.shemaroo.com/marathibana/smil:marathibanaadp.smil/playlist.m3u8",
       "https://mumt07.tangotv.in/zHjX9OFlSHEMAROOMARATHIBANA/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "ZeeTalkies.in",
@@ -1717,8 +1594,7 @@
     "category": "movies",
     "streams": [
       "http://107.167.16.138/zeetalkies/index.m3u8?token=test"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "9XJhakaas.in",
@@ -1732,8 +1608,7 @@
       "https://amg01281-9xmediapvtltd-9xjhakaas-samsungin-ci2cs.amagi.tv/playlist/amg01281-9xmediapvtltd-9xjhakaas-samsungin/playlist.m3u8",
       "https://wiselp.wiseplayout.com/9X_Jhakaas/master.m3u8",
       "https://mumt03.tangotv.in/Dsly5z3H9XJHAKAAS/index.m3u8"
-    ],
-    "provider": "Samsung TV+"
+    ]
   },
   {
     "id": "StarPravah.in",
@@ -1745,8 +1620,7 @@
     "category": "entertainment",
     "streams": [
       "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/chunklist_b1928000.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "ColorsMarathi.in",
@@ -1758,8 +1632,7 @@
     "category": "entertainment",
     "streams": [
       "https://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorsmarathihd.smil/playlist.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "FaktMarathi.in",
@@ -1771,8 +1644,7 @@
     "category": "entertainment",
     "streams": [
       "https://mumt07.tangotv.in/zHjX9OFlFAKTMARATHI/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "SonyMarathi.in",
@@ -1784,8 +1656,7 @@
     "category": "entertainment",
     "streams": [
       "http://107.167.16.138/sonymarathi/index.m3u8?token=test"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "ZeeMarathi.in",
@@ -1797,8 +1668,7 @@
     "category": "entertainment",
     "streams": [
       "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/ZeeMarathiHD.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "SangeetMarathi.in",
@@ -1812,8 +1682,7 @@
       "https://mumt07.tangotv.in/zHjX9OFlSANGEETMARATHI/index.m3u8",
       "http://107.167.16.138/sangeetmarathi/index.m3u8?token=test",
       "https://cdn.pishow.tv/ott/live/1229/master.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "DangalTV.in",
@@ -1825,8 +1694,7 @@
     "category": "entertainment",
     "streams": [
       "https://live-dangal.akamaized.net/liveabr/playlist.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "Dangal2.in",
@@ -1838,8 +1706,7 @@
     "category": "entertainment",
     "streams": [
       "https://live-dangal2.akamaized.net/liveabr/playlist.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "ShemarooTV.in",
@@ -1854,8 +1721,7 @@
       "https://streams.tangotv.in/SHEMAROOTV/ORIGIN/index.m3u8",
       "https://tvsen3.aynaott.com/27jCLCUX/index.m3u8",
       "https://airtelapp.shemaroo.com/shemarootv/smil:shemarootvadp.smil/playlist.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "ShemarooUmang.in",
@@ -1869,8 +1735,7 @@
       "https://mumt04.tangotv.in/m18aqlK4SHEMAROOUMANG/index.m3u8",
       "https://streams.tangotv.in/SHEMAROOUMANG/ORIGIN/index.m3u8",
       "https://airtelapp.shemaroo.com/shemarooumang/smil:shemarooumangadp.smil/playlist.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "SonyPal.in",
@@ -1882,8 +1747,7 @@
     "category": "entertainment",
     "streams": [
       "http://59.103.38.46:8000/play/a0ac/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "SonySAB.in",
@@ -1896,8 +1760,7 @@
     "streams": [
       "https://drk6xq0vhn.gpcdn.net/live/sub_hd_abr/index.m3u8",
       "http://103.151.60.162:2122/play/a01q/index.m3u8?hls"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "StarPlus.in",
@@ -1911,8 +1774,7 @@
       "http://66.102.126.10:8000/play/a008/index.m3u8",
       "http://103.185.24.134:3001/Star-Plus/index.m3u8",
       "http://202.70.146.135:8000/play/a009/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "Goldmines.in",
@@ -1926,8 +1788,7 @@
       "https://mumt04.tangotv.in/m18aqlK4GOLDMINES/index.m3u8",
       "https://streams.tangotv.in/GOLDMINES/ORIGIN/index.m3u8",
       "https://tvsen3.aynaott.com/VamXuQH8/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "B4UMovies.in",
@@ -1941,8 +1802,7 @@
       "https://mumt06.tangotv.in/qYyB8fXVB4UMOVIES/index.m3u8",
       "https://streams.tangotv.in/B4UMOVIES/ORIGIN/index.m3u8",
       "https://cdn.pishow.tv/ott/live/419/master.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "B4UKadak.in",
@@ -1956,8 +1816,7 @@
       "https://mumt06.tangotv.in/qYyB8fXVB4UKADAK/index.m3u8",
       "https://streams.tangotv.in/B4UKADAK/ORIGIN/index.m3u8",
       "https://cdn.pishow.tv/ott/live/227/master.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "ZeeAction.in",
@@ -1969,8 +1828,7 @@
     "category": "movies",
     "streams": [
       "http://107.167.16.138/zeeaction/index.m3u8?token=test"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "ZeeClassic.in",
@@ -1982,8 +1840,7 @@
     "category": "movies",
     "streams": [
       "http://107.167.16.138/zeeclassic/index.m3u8?token=test"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "SonyMax2.in",
@@ -1995,8 +1852,7 @@
     "category": "movies",
     "streams": [
       "http://107.167.16.138/sonymax2/index.m3u8?token=test"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "9XM.in",
@@ -2010,8 +1866,7 @@
       "https://9xjio.wiseplayout.com/9XM/master.m3u8",
       "https://wiselp.wiseplayout.com/9XM/master.m3u8",
       "https://streams.tangotv.in/9XM/ORIGIN/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "9XJalwa.in",
@@ -2024,8 +1879,7 @@
     "streams": [
       "https://wiselp.wiseplayout.com/9X_Jalwa/master.m3u8",
       "https://mumt03.tangotv.in/Dsly5z3H9XJALWA/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "B4UMusic.in",
@@ -2039,8 +1893,7 @@
       "https://amg01408-amg01408c5-amgplt0747.playout.now3.amagi.tv/b4um001/playlist.m3u8",
       "https://mumt04.tangotv.in/m18aqlK4B4UMUSIC/index.m3u8",
       "https://streams.tangotv.in/B4UMUSIC/ORIGIN/index.m3u8"
-    ],
-    "provider": "FAST TV"
+    ]
   },
   {
     "id": "Zing.in",
@@ -2052,8 +1905,7 @@
     "category": "music",
     "streams": [
       "http://107.167.16.138/zing/index.m3u8?token=test"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "Zoom.in",
@@ -2067,8 +1919,7 @@
       "https://mumbai-edge.smartplaytv.in/Zoom/index.m3u8",
       "https://pubads.g.doubleclick.net/ssai/event/JCAm25qkRXiKcK1AJMlvKQ/master.m3u8",
       "https://dai.google.com/linear/hls/event/JCAm25qkRXiKcK1AJMlvKQ/master.m3u8"
-    ],
-    "provider": "FAST TV"
+    ]
   },
   {
     "id": "YRFMusic.in",
@@ -2081,8 +1932,7 @@
     "streams": [
       "https://vidaa.kableone.com/hls/live/2111218/YrfMusic/1.m3u8",
       "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01412-xiaomiasia-yrfmusic-xiaomi/playlist.m3u8"
-    ],
-    "provider": "FAST TV"
+    ]
   },
   {
     "id": "WOWKidz.in",
@@ -2096,8 +1946,7 @@
       "https://yuppparoriglin.akamaized.net/181224/smil:wowkidzhindi.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
       "https://yuppparoriglin.akamaized.net/181224/smil:wowkidztam.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
       "https://yuppparoriglin.akamaized.net/181224/smil:wowkidztelgu.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "CartoonNetwork.in",
@@ -2110,8 +1959,7 @@
     "streams": [
       "https://drk6xq0vhn.gpcdn.net/live/cn_sd_abr/index.m3u8",
       "https://drk6xq0vhn.gpcdn.net/live/cn_hd_abr/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "DiscoveryKids.in",
@@ -2123,8 +1971,7 @@
     "category": "kids",
     "streams": [
       "https://drk6xq0vhn.gpcdn.net/live/discovery_kids_abr/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "Sonic.in",
@@ -2137,8 +1984,7 @@
     "streams": [
       "http://103.185.24.134:3001/SONIC/index.m3u8",
       "http://103.151.60.162:2122/play/a02v/index.m3u8?hls"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "HungamaTV.in",
@@ -2151,8 +1997,7 @@
     "streams": [
       "http://103.185.24.134:3001/HUNGAMA/index.m3u8",
       "http://66.102.126.10:8000/play/a023/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "SuperHungama.in",
@@ -2164,8 +2009,7 @@
     "category": "kids",
     "streams": [
       "http://103.185.24.134:3001/SUPER-HUNGAMA/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "SonyYay.in",
@@ -2177,8 +2021,7 @@
     "category": "kids",
     "streams": [
       "http://103.165.93.31:8095/sonyYay/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "DisneyChannel.in",
@@ -2190,8 +2033,7 @@
     "category": "kids",
     "streams": [
       "http://66.102.126.10:8000/play/a013/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "TheJungleBook.in",
@@ -2203,8 +2045,7 @@
     "category": "kids",
     "streams": [
       "https://cc-4bhi5osabejc9.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-4bhi5osabejc9/junglebook.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "EpicKids.in",
@@ -2216,8 +2057,7 @@
     "category": "kids",
     "streams": [
       "https://cc-t8lqe1o99pszu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-t8lqe1o99pszu/playlist.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "ZBCartoon.in",
@@ -2229,8 +2069,7 @@
     "category": "kids",
     "streams": [
       "https://server.zillarbarta.com/zbcatun/video.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "FoodFood.in",
@@ -2244,8 +2083,7 @@
       "https://mumt03.tangotv.in/Dsly5z3HFOODFOOD/index.m3u8",
       "https://mumbai-edge.smartplaytv.in/FoodFood/index.m3u8",
       "https://cdn.pishow.tv/ott/live/267/master.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "DiscoveryChannel.in",
@@ -2258,8 +2096,7 @@
     "streams": [
       "https://drk6xq0vhn.gpcdn.net/live/discovery_sd_abr/index.m3u8",
       "https://drk6xq0vhn.gpcdn.net/live/discovery_hd_abr/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "DiscoveryScience.in",
@@ -2271,8 +2108,7 @@
     "category": "infotainment",
     "streams": [
       "https://drk6xq0vhn.gpcdn.net/live/discovery_science_abr/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "DiscoveryTurbo.in",
@@ -2284,8 +2120,7 @@
     "category": "infotainment",
     "streams": [
       "https://drk6xq0vhn.gpcdn.net/live/discovery_turbo_abr/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "InvestigationDiscovery.in",
@@ -2297,8 +2132,7 @@
     "category": "infotainment",
     "streams": [
       "https://drk6xq0vhn.gpcdn.net/live/id_hd_abr/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "SonyBBCEarth.in",
@@ -2310,8 +2144,7 @@
     "category": "infotainment",
     "streams": [
       "http://103.185.24.134:3001/SONY-BBC/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "TLC.in",
@@ -2324,8 +2157,7 @@
     "streams": [
       "https://drk6xq0vhn.gpcdn.net/live/tlc_hd_abr/index.m3u8",
       "https://drk6xq0vhn.gpcdn.net/live/tlc_sd_abr/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "Travelxp.in",
@@ -2340,8 +2172,7 @@
       "http://stream.mcquack.net/451/index.m3u8",
       "http://103.151.60.162:2122/play/a01s/index.m3u8?hls",
       "https://deltatesttatasky.akamaized.net/out/i/968284.m3u8"
-    ],
-    "provider": "Samsung TV+"
+    ]
   },
   {
     "id": "HistoryTV18.in",
@@ -2354,8 +2185,7 @@
     "streams": [
       "https://techtraveleat.in/stream.m3u8?id=historytv18eng",
       "http://103.151.60.162:2122/play/a00y/index.m3u8?hls"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "SansadTV1.in",
@@ -2369,8 +2199,7 @@
       "https://d2lk5u59tns74c.cloudfront.net/out/v1/fff8f20221d5456e8922e689d71dedc3/index.m3u8",
       "https://mumbai-edge.smartplaytv.in/Sansad1/index.m3u8",
       "https://playhls.media.nic.in/hls/live/lstv/lstv.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "SansadTV2.in",
@@ -2384,8 +2213,7 @@
       "https://d2lk5u59tns74c.cloudfront.net/out/v1/e4182054dce340da9e0ff38b6b3658a4/index.m3u8",
       "https://cdn.pishow.tv/ott/live/39/master.m3u8",
       "https://playhls.media.nic.in/hls/live/rstv/rstv.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "DDKisan.in",
@@ -2398,8 +2226,7 @@
     "streams": [
       "https://mumbai-edge.smartplaytv.in/DDKisan/index.m3u8",
       "https://cdn.pishow.tv/ott/live/223/master.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "comedy_central_hd",
@@ -2411,8 +2238,7 @@
     "logo": "https://dtil.tmsimg.com/assets/s142749_ld_h15_aa.png?lock=720x540",
     "streams": [
       "https://barinaslive1.boldmss.com/COMEDY/COMEDY.isml/COMEDY.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "colors_infinity_hd",
@@ -2424,8 +2250,7 @@
     "logo": "https://dtil.tmsimg.com/assets/s151978_ld_h15_aa.png?lock=720x540",
     "streams": [
       "http://103.151.60.162:2122/play/a02r/index.m3u8?hls"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "star_world_hd",
@@ -2437,8 +2262,7 @@
     "logo": "https://dtil.tmsimg.com/assets/s143922_ld_h15_aa.png?lock=720x540",
     "streams": [
       "http://103.185.24.134:3001/Star-World/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "zee_cafe_hd",
@@ -2450,8 +2274,7 @@
     "logo": "https://dtil.tmsimg.com/assets/s144140_ld_h15_aa.png?lock=720x540",
     "streams": [
       "https://amg01117-amg01117c1-amgplt0029.playout.now3.amagi.tv/playlist/amg01117-amg01117c1-amgplt0029/playlist.m3u8"
-    ],
-    "provider": "FAST TV"
+    ]
   },
   {
     "id": "axn_hd",
@@ -2464,8 +2287,7 @@
     "streams": [
       "http://15.204.246.24:8080/AXNHD/index.m3u8",
       "http://181.119.66.28:8081/AXN/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "star_movies_hd",
@@ -2478,8 +2300,7 @@
     "streams": [
       "http://103.185.24.134:3001/Star-Movies/index.m3u8",
       "http://103.151.60.162:2122/play/a02k/index.m3u8?hls"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "sony_pix_hd",
@@ -2491,8 +2312,7 @@
     "logo": "https://dtil.tmsimg.com/assets/s143878_ld_h15_aa.png?lock=720x540",
     "streams": [
       "http://103.151.60.162:2122/play/a01d/index.m3u8?hls"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "movies_now_hd",
@@ -2504,8 +2324,7 @@
     "logo": "https://dtil.tmsimg.com/assets/s143575_ld_h15_aa.png?lock=720x540",
     "streams": [
       "http://103.151.60.162:2122/play/a02w/index.m3u8?hls"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "romedy_now_hd",
@@ -2517,8 +2336,7 @@
     "logo": "https://dtil.tmsimg.com/assets/s143764_ld_h15_aa.png?lock=720x540",
     "streams": [
       "https://drk6xq0vhn.gpcdn.net/live/tlc_hd_abr/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "mnx_hd",
@@ -2530,8 +2348,7 @@
     "logo": "https://dtil.tmsimg.com/assets/s158327_ld_h15_aa.png?lock=720x540",
     "streams": [
       "http://tvsen7.aynascope.net/hbo2/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "hbo_hits",
@@ -2544,8 +2361,7 @@
     "streams": [
       "http://tvsen7.aynascope.net/hbo2/index.m3u8",
       "http://tvsen7.aynascope.net/hbo/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "vh1_hd",
@@ -2558,8 +2374,7 @@
     "streams": [
       "https://amg01281-9xmediapvtltd-9xjhakaas-samsungin-ci2cs.amagi.tv/playlist/amg01281-9xmediapvtltd-9xjhakaas-samsungin/playlist.m3u8",
       "http://23.237.104.106:8080/USA_MTV_LIVE/index.m3u8"
-    ],
-    "provider": "Samsung TV+"
+    ]
   },
   {
     "id": "9xo_music",
@@ -2572,8 +2387,7 @@
     "streams": [
       "https://9xjio.wiseplayout.com/9XM/master.m3u8",
       "https://epiconvh.akamaized.net/live/9XM/master.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "clubbing_tv",
@@ -2585,8 +2399,7 @@
     "logo": "https://dtil.tmsimg.com/assets/s158229_ld_h15_aa.png?lock=720x540",
     "streams": [
       "https://d1j2csarxnwazk.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-uze1m6xh4fiyr-ssai-prd/master.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "trace_urban",
@@ -2598,8 +2411,7 @@
     "logo": "https://dtil.tmsimg.com/assets/s144023_ld_h15_aa.png?lock=720x540",
     "streams": [
       "https://d3gnyty2vddhsg.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ytipwjqub3kf8/TMC2_IN.m3u8?ads.ads_cdn=cf&ads.cdn=cf"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "mtv_live_hd",
@@ -2611,8 +2423,7 @@
     "logo": "https://dtil.tmsimg.com/assets/s143564_ld_h15_aa.png?lock=720x540",
     "streams": [
       "http://23.237.104.106:8080/USA_MTV_LIVE/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "DDSahyadri.in",
@@ -2624,8 +2435,7 @@
     "streams": [
       "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/66dcc3ebe182447ba42837e746cf0c7c/index.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "ZeeTV.in",
@@ -2638,8 +2448,7 @@
       "http://103.151.60.162:2122/play/a01u/index.m3u8?hls",
       "http://41.205.93.154/ZEE-TV/index.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "SonyEntertainmentTelevision.in",
@@ -2652,8 +2461,7 @@
       "http://103.151.60.162:2122/play/a015/index.m3u8?hls",
       "http://38.96.178.205/SONYHD/index.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "AndTV.in",
@@ -2666,8 +2474,7 @@
       "http://103.151.60.162:2122/play/a020/index.m3u8?hls",
       "http://202.70.146.135:8000/play/a06c/index.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "Colors.in",
@@ -2680,8 +2487,7 @@
       "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/sg/YuppTV/ColorsAPAC.m3u8",
       "http://66.102.126.10:8000/play/a00a/index.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "EpicBharat.in",
@@ -2694,8 +2500,7 @@
       "https://mumt06.tangotv.in/qYyB8fXVEPICTV/index.m3u8",
       "https://cc-p1izg43bk7sj5.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-p1izg43bk7sj5/DIYC/PMSL/IN10/Nazara_IN_B/Nazara_IN_B.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "AnjanTV.in",
@@ -2707,8 +2512,7 @@
     "streams": [
       "https://anjan.vstream.online/anjanorg/ngrp:anjan_hdall/playlist.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "ZeeDilSe.in",
@@ -2720,8 +2524,7 @@
     "streams": [
       "https://amg00862-amg00862c6-amgplt0173.playout.now3.amagi.tv/playlist/amg00862-amg00862c6-amgplt0173/playlist.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "FAST TV"
+    "category": "entertainment"
   },
   {
     "id": "ZeeComedyNation.in",
@@ -2733,8 +2536,7 @@
     "streams": [
       "https://amg00862-amg00862c5-amgplt0173.playout.now3.amagi.tv/playlist/amg00862-amg00862c5-amgplt0173/playlist.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "FAST TV"
+    "category": "entertainment"
   },
   {
     "id": "ZeeHorrorNights.in",
@@ -2746,8 +2548,7 @@
     "streams": [
       "https://amg00862-amg00862c7-amgplt0173.playout.now3.amagi.tv/playlist/amg00862-amg00862c7-amgplt0173/playlist.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "FAST TV"
+    "category": "entertainment"
   },
   {
     "id": "DDSports.in",
@@ -2760,8 +2561,7 @@
       "https://mumbai-edge.smartplaytv.in/DDSportsHD/index.m3u8",
       "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "StarSports2Hindi.in",
@@ -2773,8 +2573,7 @@
     "streams": [
       "https://tvsen5.aynaott.com/cXPB2LKkErN9/index.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "SonySportsTen3Hindi.in",
@@ -2786,8 +2585,7 @@
     "streams": [
       "http://103.151.60.162:2122/play/a01t/index.m3u8?hls"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "ZeeCinema.in",
@@ -2800,8 +2598,7 @@
       "https://d1g8wgjurz8via.cloudfront.net/bpk-tv/NGCHD/default/NGCHD.m3u8",
       "http://103.151.60.162:2122/play/a024/index.m3u8?hls"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "StarGold.in",
@@ -2813,8 +2610,7 @@
     "streams": [
       "http://103.185.24.134:3001/Star-Gold/index.m3u8"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "StarGold2.in",
@@ -2826,8 +2622,7 @@
     "streams": [
       "http://103.151.60.162:2122/play/a01v/index.m3u8?hls"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "SonyMax.in",
@@ -2840,8 +2635,7 @@
       "http://dksmedia.tv/play/live.php?mac=00:1A:79:B6:60:3D&stream=156013&extension=ts&play_token=slNi06NyY0",
       "http://103.185.24.134:3001/SonyMAX/index.m3u8"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "SonyWah.in",
@@ -2853,8 +2647,7 @@
     "streams": [
       "https://sl.vodep39240327.workers.dev/channel/SONY+WAH.m3u8"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "ColorsCineplex.in",
@@ -2867,8 +2660,7 @@
       "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/gb/YuppTV/ColorsCineplexUK.m3u8",
       "http://103.151.60.162:2122/play/a02s/index.m3u8?hls"
     ],
-    "category": "movies",
-    "provider": "Plex"
+    "category": "movies"
   },
   {
     "id": "ColorsCineplexBollywood.in",
@@ -2880,8 +2672,7 @@
     "streams": [
       "http://dksmedia.tv/play/live.php?mac=00:1A:79:B6:60:3D&stream=946375&extension=ts&play_token=5n2Zexr7WT"
     ],
-    "category": "movies",
-    "provider": "Plex"
+    "category": "movies"
   },
   {
     "id": "GoldminesBollywood.in",
@@ -2893,8 +2684,7 @@
     "streams": [
       "https://mumt03.tangotv.in/Dsly5z3HGOLDMINESBOLLYWOOD/index.m3u8"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "GoldminesAction.in",
@@ -2906,8 +2696,7 @@
     "streams": [
       "https://mumt03.tangotv.in/Dsly5z3HGOLDMINESACTION/index.m3u8"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "GoldminesMovies.in",
@@ -2919,8 +2708,7 @@
     "streams": [
       "http://103.175.73.12:8080/live/51/51_0.m3u8"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "BflixMovies.in",
@@ -2932,8 +2720,7 @@
     "streams": [
       "http://103.151.60.162:2122/play/a01e/index.m3u8?hls"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "MahaMovie.in",
@@ -2945,8 +2732,7 @@
     "streams": [
       "https://cdn.pishow.tv/ott/live/10007/master.m3u8"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "ManoranjanMovies.in",
@@ -2958,8 +2744,7 @@
     "streams": [
       "https://mumt04.tangotv.in/m18aqlK4MANORANJANMOVIES/index.m3u8"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "ManoranjanGrand.in",
@@ -2971,8 +2756,7 @@
     "streams": [
       "https://cdn.pishow.tv/ott/live/1011/master.m3u8"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "ShemarooJosh.in",
@@ -2984,8 +2768,7 @@
     "streams": [
       "https://mumt04.tangotv.in/m18aqlK4SHEMAROOJOSH/index.m3u8"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "ShubhCinemaTV.in",
@@ -2997,8 +2780,7 @@
     "streams": [
       "https://d393sxaxig6bax.cloudfront.net/out/v1/589cf2cf44bf42bb941e817a2240d62e/index.m3u8"
     ],
-    "category": "movies",
-    "provider": "Live TV"
+    "category": "movies"
   },
   {
     "id": "ZeeCineClassic.in",
@@ -3010,8 +2792,7 @@
     "streams": [
       "https://amg00862-amg00862c8-amgplt0173.playout.now3.amagi.tv/playlist/amg00862-amg00862c8-amgplt0173/playlist.m3u8"
     ],
-    "category": "movies",
-    "provider": "FAST TV"
+    "category": "movies"
   },
   {
     "id": "MTV.in",
@@ -3024,8 +2805,7 @@
       "https://yupp-music.keralive.workers.dev/out/v1/a797c00cba954265ba781f92a57e2cf5/index.m3u8",
       "https://maamusic.keralive.workers.dev/out/v1/a797c00cba954265ba781f92a57e2cf5/index.m3u8"
     ],
-    "category": "music",
-    "provider": "Live TV"
+    "category": "music"
   },
   {
     "id": "E24.in",
@@ -3037,21 +2817,7 @@
     "streams": [
       "https://mumt04.tangotv.in/m18aqlK4E24/index.m3u8"
     ],
-    "category": "music",
-    "provider": "Live TV"
-  },
-  {
-    "id": "Mastiii.in",
-    "name": "Mastiii",
-    "language_code": "hin",
-    "language_name": "Hindi",
-    "network": "SAB Group",
-    "logo": "https://i.imgur.com/lxgXHx4.png",
-    "streams": [
-      "https://mumbai-edge.smartplaytv.in/MastiMusic/index.m3u8"
-    ],
-    "category": "music",
-    "provider": "Live TV"
+    "category": "music"
   },
   {
     "id": "9XTashan.in",
@@ -3065,8 +2831,7 @@
       "https://mumt01.tangotv.in/O5aw8Zn39XTASHAN/index.m3u8",
       "https://amg01281-9xmediapvtltd-9xtashan-samsungin-xz1sd.amagi.tv/playlist/amg01281-9xmediapvtltd-9xtashan-samsungin/playlist.m3u8"
     ],
-    "category": "music",
-    "provider": "Samsung TV+"
+    "category": "music"
   },
   {
     "id": "SongdewTV.in",
@@ -3078,8 +2843,7 @@
     "streams": [
       "https://yuppnimrestreammum.akamaized.net/181224/smil:songdewtv.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b"
     ],
-    "category": "music",
-    "provider": "Live TV"
+    "category": "music"
   },
   {
     "id": "ShemarooFilmiGaane.in",
@@ -3091,8 +2855,7 @@
     "streams": [
       "https://prod-runn.cdn.runn.tv/shemaroo/stream/smrfgn/playlist.m3u8"
     ],
-    "category": "music",
-    "provider": "Live TV"
+    "category": "music"
   },
   {
     "id": "Bollygold.in",
@@ -3104,8 +2867,7 @@
     "streams": [
       "https://jmp2.uk/stvp-IN4000600Q"
     ],
-    "category": "music",
-    "provider": "Live TV"
+    "category": "music"
   },
   {
     "id": "ZBMusic.in",
@@ -3117,8 +2879,7 @@
     "streams": [
       "https://server.zillarbarta.com/zbmusic/index.m3u8"
     ],
-    "category": "music",
-    "provider": "Live TV"
+    "category": "music"
   },
   {
     "id": "DisneyJunior.in",
@@ -3130,8 +2891,7 @@
     "streams": [
       "http://103.151.60.162:2122/play/a016/index.m3u8?hls"
     ],
-    "category": "kids",
-    "provider": "Live TV"
+    "category": "kids"
   },
   {
     "id": "DisneyInternationalHD.in",
@@ -3143,8 +2903,7 @@
     "streams": [
       "http://103.151.60.162:2122/play/a018/index.m3u8?hls"
     ],
-    "category": "kids",
-    "provider": "Live TV"
+    "category": "kids"
   },
   {
     "id": "Nickelodeon.in",
@@ -3156,8 +2915,7 @@
     "streams": [
       "http://103.185.24.134:3001/NICK/index.m3u8"
     ],
-    "category": "kids",
-    "provider": "Live TV"
+    "category": "kids"
   },
   {
     "id": "NickJr.in",
@@ -3169,8 +2927,7 @@
     "streams": [
       "http://103.185.24.134:3001/NICK-JR/index.m3u8"
     ],
-    "category": "kids",
-    "provider": "Live TV"
+    "category": "kids"
   },
   {
     "id": "ETVBalBharat.in",
@@ -3182,8 +2939,7 @@
     "streams": [
       "http://103.185.24.134:3001/ETV-BAL-BHARAT/index.m3u8"
     ],
-    "category": "kids",
-    "provider": "Live TV"
+    "category": "kids"
   },
   {
     "id": "AnimalPlanet.in",
@@ -3196,8 +2952,7 @@
       "https://drk6xq0vhn.gpcdn.net/live/animal_planet_sd_abr/index.m3u8",
       "https://drk6xq0vhn.gpcdn.net/live/animal_planet_hd_abr/index.m3u8"
     ],
-    "category": "infotainment",
-    "provider": "Live TV"
+    "category": "infotainment"
   },
   {
     "id": "NationalGeographicWild.in",
@@ -3209,8 +2964,7 @@
     "streams": [
       "http://103.185.24.134:3001/NATGEO-WILD-HD/index.m3u8"
     ],
-    "category": "infotainment",
-    "provider": "Live TV"
+    "category": "infotainment"
   },
   {
     "id": "EpicCrimes.in",
@@ -3222,8 +2976,7 @@
     "streams": [
       "https://cc-wsuyg2uxeak04.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wsuyg2uxeak04/master.m3u8"
     ],
-    "category": "infotainment",
-    "provider": "Live TV"
+    "category": "infotainment"
   },
   {
     "id": "NDTVGoodTimes.in",
@@ -3235,8 +2988,7 @@
     "streams": [
       "https://amg01448-samsungin-ndtvgoodtimes-samsungin-ad-gp.amagi.tv/playlist/amg01448-samsungin-ndtvgoodtimes-samsungin/playlist.m3u8"
     ],
-    "category": "infotainment",
-    "provider": "Samsung TV+"
+    "category": "infotainment"
   },
   {
     "id": "ZeeBusiness.in",
@@ -3248,8 +3000,7 @@
     "streams": [
       "https://dwby15d04agvq.cloudfront.net/index_5.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "CNBCAwaaz.in",
@@ -3261,8 +3012,7 @@
     "streams": [
       "https://n18syndication.akamaized.net/bpk-tv/CNBC_Awaaz_NW18_MOB/output01/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "TotalTVHaryana.in",
@@ -3274,8 +3024,7 @@
     "streams": [
       "https://cdn.pishow.tv/ott/live/1522/master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "TaazaTV.in",
@@ -3287,8 +3036,7 @@
     "streams": [
       "https://live.we2live.in/taazatv/live/playlist.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "AryanTVNational.in",
@@ -3300,8 +3048,7 @@
     "streams": [
       "https://mumt04.tangotv.in/m18aqlK4ARYANTVNATIONAL/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "RaftaarMedia.in",
@@ -3313,8 +3060,7 @@
     "streams": [
       "https://mumt04.tangotv.in/m18aqlK4RAFTAARMEDIA/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "SonySportsTen1.in",
@@ -3327,8 +3073,7 @@
       "http://103.151.60.162:2122/play/a01c/index.m3u8?hls",
       "http://103.185.24.134:3001/SonyTenSports1/index.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "StarSports1.in",
@@ -3340,8 +3085,7 @@
     "streams": [
       "http://103.151.60.162:2122/play/a01a/index.m3u8?hls"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "StarSportsSelect1.in",
@@ -3353,8 +3097,7 @@
     "streams": [
       "http://103.151.60.162:2122/play/a026/index.m3u8?hls"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "StarSportsSelect2.in",
@@ -3366,8 +3109,7 @@
     "streams": [
       "http://103.151.60.162:2122/play/a027/index.m3u8?hls"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "Eurosport.in",
@@ -3379,8 +3121,7 @@
     "streams": [
       "https://drk6xq0vhn.gpcdn.net/live/euro_sports_hd_abr/index.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "TVBRICSEnglish.in",
@@ -3392,22 +3133,7 @@
     "streams": [
       "https://engbrics.mediacdn.ru/cdn/brics/english/playlist.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
-  },
-  {
-    "id": "TheMovieClub.in",
-    "name": "The Movie Club",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Samsung TV+",
-    "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN38000072R_20260325T012318SQUARE.png",
-    "streams": [
-      "https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-mp2ar4ca425xo.m3u8",
-      "https://d3gnyty2vddhsg.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ytipwjqub3kf8/TMC2_IN.m3u8?ads.ads_cdn=cf&ads.cdn=cf"
-    ],
-    "category": "movies",
-    "provider": "Samsung TV+"
+    "category": "entertainment"
   },
   {
     "id": "QelloConcertsbyStingray.ca",
@@ -3419,8 +3145,7 @@
     "streams": [
       "https://lotus.stingray.com/manifest/qello-qello001-montreal/samsungtvplus/master.m3u8"
     ],
-    "category": "music",
-    "provider": "Samsung TV+"
+    "category": "music"
   },
   {
     "id": "StingrayClassicRock.ca",
@@ -3432,8 +3157,7 @@
     "streams": [
       "https://lotus.stingray.com/manifest/ose-101ads-montreal/samsungtvplus/master.m3u8"
     ],
-    "category": "music",
-    "provider": "Samsung TV+"
+    "category": "music"
   },
   {
     "id": "StingrayDJAZZ.ca",
@@ -3445,8 +3169,7 @@
     "streams": [
       "https://lotus.stingray.com/manifest/djazz-djaads-montreal/samsungtvplus/master.m3u8"
     ],
-    "category": "music",
-    "provider": "Samsung TV+"
+    "category": "music"
   },
   {
     "id": "StingrayEasyListening.ca",
@@ -3458,8 +3181,7 @@
     "streams": [
       "https://lotus.stingray.com/manifest/ose-137ads-montreal/samsungtvplus/master.m3u8"
     ],
-    "category": "music",
-    "provider": "Samsung TV+"
+    "category": "music"
   },
   {
     "id": "StingrayNaturescape.ca",
@@ -3472,8 +3194,7 @@
       "https://lotus.stingray.com/manifest/naturescape-a003-montreal/samsungtvplus/master.m3u8",
       "https://stingray-naturescape-1-us.samsung.wurl.tv/playlist.m3u8"
     ],
-    "category": "music",
-    "provider": "Samsung TV+"
+    "category": "music"
   },
   {
     "id": "StingrayTodaysKPop.ca",
@@ -3485,8 +3206,7 @@
     "streams": [
       "https://lotus.stingray.com/manifest/ose-317ads-montreal/samsungtvplus/master.m3u8"
     ],
-    "category": "music",
-    "provider": "Samsung TV+"
+    "category": "music"
   },
   {
     "id": "MrBeanAnimated.uk",
@@ -3498,8 +3218,7 @@
     "streams": [
       "https://amg00627-amg00627c23-samsung-au-4110.playouts.now.amagi.tv/playlist.m3u8"
     ],
-    "category": "kids",
-    "provider": "Samsung TV+"
+    "category": "kids"
   },
   {
     "id": "DocuBayTV.in",
@@ -3511,8 +3230,7 @@
     "streams": [
       "https://cc-mgr91yrk4pehy.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mgr91yrk4pehy/playlist.m3u8"
     ],
-    "category": "infotainment",
-    "provider": "Live TV"
+    "category": "infotainment"
   },
   {
     "id": "ThePetCollective.us",
@@ -3524,8 +3242,7 @@
     "streams": [
       "https://the-pet-collective-international-in.samsung.wurl.tv/playlist.m3u8"
     ],
-    "category": "infotainment",
-    "provider": "Samsung TV+"
+    "category": "infotainment"
   },
   {
     "id": "InWonder.nl",
@@ -3537,8 +3254,7 @@
     "streams": [
       "https://amg00861-terninternation-inwonder-samsungau-1k63k.amagi.tv/playlist/amg00861-terninternation-inwonder-samsungau/playlist.m3u8"
     ],
-    "category": "infotainment",
-    "provider": "Samsung TV+"
+    "category": "infotainment"
   },
   {
     "id": "INWILD.nl",
@@ -3550,8 +3266,7 @@
     "streams": [
       "https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8"
     ],
-    "category": "infotainment",
-    "provider": "Samsung TV+"
+    "category": "infotainment"
   },
   {
     "id": "WeatherSpy.in",
@@ -3563,8 +3278,7 @@
     "streams": [
       "https://jukin-weatherspy-2-in.samsung.wurl.tv/playlist.m3u8"
     ],
-    "category": "infotainment",
-    "provider": "Samsung TV+"
+    "category": "infotainment"
   },
   {
     "id": "CNBCTV18.in",
@@ -3576,8 +3290,7 @@
     "streams": [
       "https://n18syndication.akamaized.net/bpk-tv/CNBC_TV18_NW18_MOB/output01/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "CNBCTV18PrimeHD.in",
@@ -3589,8 +3302,7 @@
     "streams": [
       "https://n18syndication.akamaized.net/bpk-tv/CNBC_Tv18_Prime_HD_NW18_MOB/output01/index.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "ETNow.in",
@@ -3602,8 +3314,7 @@
     "streams": [
       "https://dztlhgid9me95.cloudfront.net/live-tv/Vidgyor/etnow/etnow_master.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "NDTVProfit.in",
@@ -3615,8 +3326,7 @@
     "streams": [
       "https://ndtvprofit.akamaized.net/hls/live/2107404/ndtvprofit/chunklist_5.m3u8"
     ],
-    "category": "news",
-    "provider": "Live TV"
+    "category": "news"
   },
   {
     "id": "ColorsRishtey.in",
@@ -3628,8 +3338,7 @@
     "streams": [
       "https://manatv.akamaized.net/090823/smil:ristheyamerica.smil/playlist.m3u8"
     ],
-    "category": "entertainment",
-    "provider": "Live TV"
+    "category": "entertainment"
   },
   {
     "id": "BloombergUS.us",
@@ -3641,8 +3350,7 @@
     "category": "news",
     "streams": [
       "https://dai.google.com/linear/hls/event/6JVA-Zs8Rbuj0qoA5Gso1Q/master.m3u8"
-    ],
-    "provider": "FAST TV"
+    ]
   },
   {
     "id": "BloombergAsia.us",
@@ -3654,8 +3362,7 @@
     "category": "news",
     "streams": [
       "https://dai.google.com/linear/hls/event/FvrjI2MQSs6_bNTURP2CaA/master.m3u8"
-    ],
-    "provider": "FAST TV"
+    ]
   },
   {
     "id": "CBSNews247.us",
@@ -3667,8 +3374,7 @@
     "category": "news",
     "streams": [
       "https://dai.google.com/linear/hls/event/Sid4xiTQTkCT1SLu6rjUSQ/master.m3u8"
-    ],
-    "provider": "FAST TV"
+    ]
   },
   {
     "id": "DWNews.de",
@@ -3680,8 +3386,7 @@
     "category": "news",
     "streams": [
       "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "NHKWorld.jp",
@@ -3693,8 +3398,7 @@
     "category": "news",
     "streams": [
       "https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "TRTWorld.tr",
@@ -3706,8 +3410,7 @@
     "category": "news",
     "streams": [
       "https://tv-trtworld.medya.trt.com.tr/master.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "Newsmax2.us",
@@ -3719,8 +3422,7 @@
     "category": "news",
     "streams": [
       "https://n2ctsota.akamaized.net/hls/live/2113130/Live_1/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "InsideEdition.us",
@@ -3732,8 +3434,7 @@
     "category": "entertainment",
     "streams": [
       "https://dai.google.com/linear/hls/event/Y2DMgfclT3S2nNxANeIawA/master.m3u8"
-    ],
-    "provider": "FAST TV"
+    ]
   },
   {
     "id": "ETLive.us",
@@ -3745,8 +3446,7 @@
     "category": "entertainment",
     "streams": [
       "https://dai.google.com/linear/hls/event/xrVrJYTmTfitfXBQfeZByQ/master.m3u8"
-    ],
-    "provider": "FAST TV"
+    ]
   },
   {
     "id": "CBSSportsHQ.us",
@@ -3758,8 +3458,7 @@
     "category": "entertainment",
     "streams": [
       "https://dai.google.com/linear/hls/event/9Lq0ERvoSR-z9AwvFS-xYA/master.m3u8"
-    ],
-    "provider": "FAST TV"
+    ]
   },
   {
     "id": "NASATV.us",
@@ -3771,8 +3470,7 @@
     "category": "infotainment",
     "streams": [
       "https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "RedBullTV.at",
@@ -3785,8 +3483,7 @@
     "streams": [
       "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_3360.m3u8",
       "https://shls-live-enc.edgenextcdn.net/out/v1/ad35123d4ad041068bce26ae67ee3180/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "EuronewsEnglish.fr",
@@ -3799,8 +3496,7 @@
     "streams": [
       "https://euronews.alteox.app/hls/en_stream.m3u8",
       "https://dash4.antik.sk/live/test_euronews/playlist.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "AlJazeeraEnglish.qa",
@@ -3813,8 +3509,7 @@
     "streams": [
       "https://live-hls-web-aje.getaj.net/AJE/index.m3u8",
       "https://live-hls-apps-aje-v3-fa.getaj.net/AJE/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "WeatherNation.us",
@@ -3827,22 +3522,7 @@
     "streams": [
       "https://d2ferbiwcx1539.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8zd06wicndthf-ssai-prd/WNNationalSamsung/WNNationalSamsung.m3u8",
       "https://stream.weathernationtv.com/WNTVStirr_eokxldieulowixkdimn/ND1/playlistSCTE35.m3u8"
-    ],
-    "provider": "Samsung TV+"
-  },
-  {
-    "id": "CheddarNews.us",
-    "name": "Cheddar News",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Cheddar",
-    "logo": "https://images.pluto.tv/channels/582e2c8ca001cf4b6e511453/colorLogoPNG.png",
-    "category": "news",
-    "streams": [
-      "https://cheddar-us.samsung.wurl.tv/playlist.m3u8",
-      "https://hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8"
-    ],
-    "provider": "Samsung TV+"
+    ]
   },
   {
     "id": "ToonGoggles.us",
@@ -3855,8 +3535,7 @@
     "streams": [
       "https://d1eg24xrsfr6kv.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-b4b1bzxkt1uzo-prod/tg/tg/tg.m3u8",
       "https://weyyak-live.akamaized.net/weyyak_toon_goggles_ww/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "DuckTV.sk",
@@ -3870,8 +3549,7 @@
       "https://dz4jacps8l0pw.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-h2eezuzejgrr2-ssai-prd/playlist.m3u8",
       "https://weyyak-live.akamaized.net/weyyak_ducktv/index.m3u8",
       "https://dash3.antik.sk/live/duck_tv/index.m3u8"
-    ],
-    "provider": "Live TV"
+    ]
   },
   {
     "id": "48Hours.us",
@@ -3883,230 +3561,6 @@
     "category": "entertainment",
     "streams": [
       "https://dai.google.com/linear/hls/event/JUr94WL2QAiVpGNHY5n5dA/master.m3u8"
-    ],
-    "provider": "FAST TV"
-  },
-  {
-    "id": "FailArmy.us",
-    "name": "FailArmy",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Jukin Media",
-    "logo": "https://images.pluto.tv/channels/53dc27cb638703770e06be89/colorLogoPNG.png",
-    "category": "entertainment",
-    "streams": [
-      "https://failarmy-samsungau.amagi.tv/playlist.m3u8"
-    ],
-    "provider": "Samsung TV+"
-  },
-  {
-    "id": "PeopleAreAwesome.us",
-    "name": "People Are Awesome",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Jukin Media",
-    "logo": "https://images.pluto.tv/channels/5ca292e861219b2241cf43eb/colorLogoPNG.png",
-    "category": "entertainment",
-    "streams": [
-      "https://peopleareawesome-samsungau.amagi.tv/playlist.m3u8"
-    ],
-    "provider": "Samsung TV+"
-  },
-  {
-    "id": "IGN.us",
-    "name": "IGN",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "IGN",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/IGN_logo.svg/512px-IGN_logo.svg.png",
-    "category": "entertainment",
-    "streams": [
-      "https://ign-samsungus.amagi.tv/playlist.m3u8",
-      "https://ign-plex.amagi.tv/playlist.m3u8"
-    ],
-    "provider": "Samsung TV+"
-  },
-  {
-    "id": "RakutenActionMovies.uk",
-    "name": "Rakuten Action Movies",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Rakuten TV",
-    "logo": "https://images.pluto.tv/channels/5d2f627768565b907be1db01/colorLogoPNG.png",
-    "category": "movies",
-    "streams": [
-      "https://rakuten-actionmovies-7-eu.rakuten.wurl.tv/playlist.m3u8",
-      "https://rakuten-actionmovies-1-eu.rakuten.wurl.tv/playlist.m3u8"
-    ],
-    "provider": "FAST TV"
-  },
-  {
-    "id": "Filmstream.nl",
-    "name": "Filmstream",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "SPI International",
-    "logo": "https://spiintl.com/data/channels/filmstream_logo.png",
-    "category": "movies",
-    "streams": [
-      "https://spi-filmstream-1-nl.samsung.wurl.tv/playlist.m3u8"
-    ],
-    "provider": "Samsung TV+"
-  },
-  {
-    "id": "AashirwadTV.in",
-    "name": "Aashirwad TV",
-    "language_code": "hin",
-    "language_name": "Hindi",
-    "network": "Samsung TV Plus",
-    "provider": "Samsung TV+",
-    "logo": "https://images.samsung.com/is/image/samsung/assets/in/smart-tv/samsung-tv-plus/channel-logos/aashirwad.png",
-    "category": "entertainment",
-    "streams": [
-      "https://aashirwadtv-samsungin.amagi.tv/playlist.m3u8"
-    ]
-  },
-  {
-    "id": "TheQ.in",
-    "name": "The Q",
-    "language_code": "hin",
-    "language_name": "Hindi",
-    "network": "QYou Media",
-    "provider": "Samsung TV+",
-    "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/d/d4/The_Q_%28TV_channel%29_logo.png/512px-The_Q_%28TV_channel%29_logo.png",
-    "category": "entertainment",
-    "streams": [
-      "https://theq-samsungin.amagi.tv/playlist.m3u8"
-    ]
-  },
-  {
-    "id": "Tastemade.us",
-    "name": "Tastemade",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Tastemade",
-    "provider": "Samsung TV+",
-    "logo": "https://images.pluto.tv/channels/53bf3d0b2ee7cfbd13ec2203/colorLogoPNG.png",
-    "category": "infotainment",
-    "streams": [
-      "https://tastemade-samsungus.amagi.tv/playlist.m3u8"
-    ]
-  },
-  {
-    "id": "DocuBay.us",
-    "name": "DocuBay HD",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "DocuBay",
-    "provider": "Samsung TV+",
-    "logo": "https://images.pluto.tv/channels/5db6d13d70f6f30009477026/colorLogoPNG.png",
-    "category": "infotainment",
-    "streams": [
-      "https://docubay-samsungus.amagi.tv/playlist.m3u8"
-    ]
-  },
-  {
-    "id": "LoveNature.us",
-    "name": "Love Nature HD",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Blue Ant Media",
-    "provider": "Samsung TV+",
-    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Love_Nature_4K_logo.svg/512px-Love_Nature_4K_logo.svg.png",
-    "category": "infotainment",
-    "streams": [
-      "https://lovenature-samsungus.amagi.tv/playlist.m3u8"
-    ]
-  },
-  {
-    "id": "PlutoComedy.us",
-    "name": "Pluto TV Comedy",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Pluto TV",
-    "provider": "Pluto TV",
-    "logo": "https://images.pluto.tv/channels/5ad9070868565b907be1daf0/colorLogoPNG.png",
-    "category": "entertainment",
-    "streams": [
-      "https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5ad9070868565b907be1daf0/master.m3u8"
-    ]
-  },
-  {
-    "id": "PlutoAction.us",
-    "name": "Pluto TV Action",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Pluto TV",
-    "provider": "Pluto TV",
-    "logo": "https://images.pluto.tv/channels/5ca292e861219b2241cf43eb/colorLogoPNG.png",
-    "category": "movies",
-    "streams": [
-      "https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5ca292e861219b2241cf43eb/master.m3u8"
-    ]
-  },
-  {
-    "id": "PlutoDrama.us",
-    "name": "Pluto TV Drama",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Pluto TV",
-    "provider": "Pluto TV",
-    "logo": "https://images.pluto.tv/channels/5ad906a268565b907be1daef/colorLogoPNG.png",
-    "category": "movies",
-    "streams": [
-      "https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5ad906a268565b907be1daef/master.m3u8"
-    ]
-  },
-  {
-    "id": "PlutoKids.us",
-    "name": "Pluto TV Kids",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Pluto TV",
-    "provider": "Pluto TV",
-    "logo": "https://images.pluto.tv/channels/5ad9077268565b907be1daf2/colorLogoPNG.png",
-    "category": "kids",
-    "streams": [
-      "https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5ad9077268565b907be1daf2/master.m3u8"
-    ]
-  },
-  {
-    "id": "MST3K.us",
-    "name": "Mystery Science Theater 3000",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Shout! Factory",
-    "provider": "Samsung TV+",
-    "logo": "https://images.pluto.tv/channels/53dc27cb638703770e06be88/colorLogoPNG.png",
-    "category": "entertainment",
-    "streams": [
-      "https://shoutfactory-samsungus.amagi.tv/playlist.m3u8"
-    ]
-  },
-  {
-    "id": "RealStories.uk",
-    "name": "Real Stories HD",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Little Dot Studios",
-    "provider": "Samsung TV+",
-    "logo": "https://images.pluto.tv/channels/5e81d77a83d47f0007297e64/colorLogoPNG.png",
-    "category": "infotainment",
-    "streams": [
-      "https://littledot-realstories-1-eu.samsung.wurl.tv/playlist.m3u8"
-    ]
-  },
-  {
-    "id": "Timeline.uk",
-    "name": "Timeline HD",
-    "language_code": "eng",
-    "language_name": "English",
-    "network": "Little Dot Studios",
-    "provider": "Samsung TV+",
-    "logo": "https://images.pluto.tv/channels/5e81d86583d47f0007297e68/colorLogoPNG.png",
-    "category": "infotainment",
-    "streams": [
-      "https://littledot-timeline-1-eu.samsung.wurl.tv/playlist.m3u8"
     ]
   }
 ]

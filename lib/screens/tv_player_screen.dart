@@ -48,7 +48,6 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
   String _hudMessage = '';
   Timer? _hudTimer;
   Timer? _initTimeoutTimer;
-  Timer? _bufferingTimer;
 
   final FocusNode _focusNode = FocusNode();
 
@@ -81,8 +80,6 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
 
   void _playChannel(Channel channel, {bool isInitial = false}) {
     _initTimeoutTimer?.cancel();
-    _bufferingTimer?.cancel();
-    _bufferingTimer = null;
     if (!isInitial && _currentChannel.id != channel.id) {
       _previousChannel = _currentChannel;
     }
@@ -116,8 +113,6 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
 
   void _startStream() {
     _initTimeoutTimer?.cancel();
-    _bufferingTimer?.cancel();
-    _bufferingTimer = null;
     _controller?.removeListener(_checkStreamHealth);
     _controller?.dispose();
     _controller = null;
@@ -162,10 +157,10 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
 
     _controller = controller;
 
-    // Timeout guard: failover automatically if connection hangs (> 8 seconds)
-    _initTimeoutTimer = Timer(const Duration(seconds: 8), () {
+    // Timeout guard: failover automatically if connection hangs (> 15 seconds)
+    _initTimeoutTimer = Timer(const Duration(seconds: 15), () {
       if (mounted && _controller == controller && _isLoading) {
-        _handleStreamFailure('Connection timed out (8s)');
+        _handleStreamFailure('Connection timed out');
       }
     });
 
@@ -194,30 +189,13 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
 
   void _checkStreamHealth() {
     final c = _controller;
-    if (c == null) return;
-
-    if (c.value.hasError && mounted && !_hasError) {
+    if (c != null && c.value.hasError && mounted && !_hasError) {
       _handleStreamFailure(c.value.errorDescription ?? 'Playback error');
-      return;
-    }
-
-    // Monitor for permanent buffering stalls (> 10s)
-    if (c.value.isBuffering && mounted && !_isLoading && !_hasError) {
-      _bufferingTimer ??= Timer(const Duration(seconds: 10), () {
-        if (mounted && (_controller?.value.isBuffering ?? false)) {
-          _handleStreamFailure('Playback stalled in buffering');
-        }
-      });
-    } else {
-      _bufferingTimer?.cancel();
-      _bufferingTimer = null;
     }
   }
 
   void _handleStreamFailure(String errorDetail) {
     _initTimeoutTimer?.cancel();
-    _bufferingTimer?.cancel();
-    _bufferingTimer = null;
 
     // Attempt next stream mirror automatically
     if (_currentStreamIndex + 1 < _currentChannel.streams.length) {
@@ -555,7 +533,6 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
   @override
   void dispose() {
     _initTimeoutTimer?.cancel();
-    _bufferingTimer?.cancel();
     _osdTimer?.cancel();
     _hudTimer?.cancel();
     _bottomBarTimer?.cancel();
@@ -952,38 +929,6 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
                                             style: const TextStyle(
                                               fontSize: 12,
                                               color: TVTheme.textSecondary,
-                                            ),
-                                          ),
-                                          const SizedBox(width: 8),
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                            decoration: BoxDecoration(
-                                              color: _currentChannel.providerTag.contains('Samsung')
-                                                  ? const Color(0xFF0F4C81).withOpacity(0.5)
-                                                  : _currentChannel.providerTag.contains('Pluto')
-                                                      ? const Color(0xFF806600).withOpacity(0.5)
-                                                      : Colors.white12,
-                                              borderRadius: BorderRadius.circular(4),
-                                              border: Border.all(
-                                                color: _currentChannel.providerTag.contains('Samsung')
-                                                    ? const Color(0xFF1473E6)
-                                                    : _currentChannel.providerTag.contains('Pluto')
-                                                        ? const Color(0xFFFFCC00)
-                                                        : Colors.white24,
-                                                width: 0.8,
-                                              ),
-                                            ),
-                                            child: Text(
-                                              _currentChannel.providerTag,
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                                fontWeight: FontWeight.bold,
-                                                color: _currentChannel.providerTag.contains('Samsung')
-                                                    ? const Color(0xFF99CCFF)
-                                                    : _currentChannel.providerTag.contains('Pluto')
-                                                        ? const Color(0xFFFFEE99)
-                                                        : Colors.white,
-                                              ),
                                             ),
                                           ),
                                           if (_currentChannel.streams.length > 1) ...[
