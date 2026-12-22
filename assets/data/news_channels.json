@@ -1,5 +1,17 @@
 [
   {
+    "id": "MHJ24x7.in",
+    "name": "Maharashtrachi Hasya Jatra 24/7",
+    "language_code": "mar",
+    "language_name": "Marathi",
+    "network": "Sony Marathi",
+    "logo": "assets/images/mhj_logo.jpg",
+    "streams": [
+      "http://100.107.104.67:8185/channels/mhj/playlist.m3u8"
+    ],
+    "category": "entertainment"
+  },
+  {
     "id": "ABPMajha.in",
     "name": "ABP Majha",
     "language_code": "mar",
