@@ -7,6 +7,7 @@
     "network": "Sony Marathi",
     "logo": "assets/images/mhj_logo.jpg",
     "streams": [
+      "http://192.168.31.82:8185/channels/mhj/playlist.m3u8",
       "http://100.107.104.67:8185/channels/mhj/playlist.m3u8"
     ],
     "category": "entertainment"

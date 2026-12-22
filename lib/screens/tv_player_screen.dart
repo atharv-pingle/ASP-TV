@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
@@ -31,6 +32,7 @@ class TVPlayerScreen extends StatefulWidget {
 class _TVPlayerScreenState extends State<TVPlayerScreen> {
   late Channel _currentChannel;
   int _currentStreamIndex = 0;
+  int _streamAttemptId = 0;
   VideoPlayerController? _controller;
   bool _isLoading = true;
   bool _hasError = false;
@@ -111,7 +113,30 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
     });
   }
 
-  void _startStream() {
+  bool _isPrivateHost(String host) {
+    return host.startsWith('192.168.') ||
+        host.startsWith('10.') ||
+        host.startsWith('100.') ||
+        host.startsWith('172.');
+  }
+
+  Future<bool> _canReachLocalHost(Uri uri) async {
+    try {
+      final port = uri.hasPort ? uri.port : (uri.scheme == 'https' ? 443 : 80);
+      final socket = await Socket.connect(
+        uri.host,
+        port,
+        timeout: const Duration(milliseconds: 1200),
+      );
+      socket.destroy();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void _startStream() async {
+    final attemptId = ++_streamAttemptId;
     _initTimeoutTimer?.cancel();
     _controller?.removeListener(_checkStreamHealth);
     _controller?.dispose();
@@ -132,6 +157,8 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
     }
 
     final streamUrl = _currentChannel.streams[_currentStreamIndex].trim();
+    final uri = Uri.parse(streamUrl);
+    final isLocal = _isPrivateHost(uri.host);
 
     setState(() {
       _isLoading = true;
@@ -142,23 +169,40 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
 
     _scheduleOsdHide();
 
+    // Fast pre-check for local/Tailscale hosts when fallback mirrors exist
+    if (isLocal && _currentChannel.streams.length > 1) {
+      final reachable = await _canReachLocalHost(uri);
+      if (!mounted || attemptId != _streamAttemptId) return;
+      if (!reachable) {
+        _handleStreamFailure('Local host unreachable');
+        return;
+      }
+    }
+
     // Configure VideoPlayerController with HLS format hint & TV User-Agent
     final isHls = streamUrl.toLowerCase().contains('.m3u8');
     final controller = VideoPlayerController.networkUrl(
-      Uri.parse(streamUrl),
+      uri,
       formatHint: isHls ? VideoFormat.hls : null,
-      httpHeaders: const {
-        'User-Agent': 'Mozilla/5.0 (Linux; Android 12; Android TV; Build/STT2.220920.015) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept': '*/*',
-        'Origin': 'https://www.google.com',
-        'Referer': 'https://www.google.com/',
-      },
+      httpHeaders: isLocal
+          ? const {
+              'User-Agent':
+                  'Mozilla/5.0 (Linux; Android 12; Android TV; Build/STT2.220920.015) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+              'Accept': '*/*',
+            }
+          : const {
+              'User-Agent':
+                  'Mozilla/5.0 (Linux; Android 12; Android TV; Build/STT2.220920.015) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+              'Accept': '*/*',
+              'Origin': 'https://www.google.com',
+              'Referer': 'https://www.google.com/',
+            },
     );
 
     _controller = controller;
 
-    // Timeout guard: failover automatically if connection hangs (> 15 seconds)
-    _initTimeoutTimer = Timer(const Duration(seconds: 15), () {
+    // Timeout guard: failover automatically if connection hangs (> 8 seconds)
+    _initTimeoutTimer = Timer(const Duration(seconds: 8), () {
       if (mounted && _controller == controller && _isLoading) {
         _handleStreamFailure('Connection timed out');
       }
