@@ -35,8 +35,13 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
   int _streamAttemptId = 0;
   VideoPlayerController? _controller;
   bool _isLoading = true;
+  bool _isBufferingMidPlayback = false;
   bool _hasError = false;
   String _errorMessage = '';
+
+  static const int _initTimeoutSeconds = 25;
+  int _loadingElapsedSeconds = 0;
+  Timer? _loadingTicker;
 
   bool _showOsd = true;
   Timer? _osdTimer;
@@ -82,6 +87,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
 
   void _playChannel(Channel channel, {bool isInitial = false}) {
     _initTimeoutTimer?.cancel();
+    _stopLoadingTicker();
     if (!isInitial && _currentChannel.id != channel.id) {
       _previousChannel = _currentChannel;
     }
@@ -135,9 +141,29 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
     }
   }
 
+  void _startLoadingTicker() {
+    _loadingTicker?.cancel();
+    _loadingElapsedSeconds = 0;
+    _loadingTicker = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted || !_isLoading) {
+        timer.cancel();
+        return;
+      }
+      setState(() {
+        _loadingElapsedSeconds++;
+      });
+    });
+  }
+
+  void _stopLoadingTicker() {
+    _loadingTicker?.cancel();
+    _loadingTicker = null;
+  }
+
   void _startStream() async {
     final attemptId = ++_streamAttemptId;
     _initTimeoutTimer?.cancel();
+    _stopLoadingTicker();
     _controller?.removeListener(_checkStreamHealth);
     _controller?.dispose();
     _controller = null;
@@ -145,6 +171,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
     if (_currentChannel.streams.isEmpty) {
       setState(() {
         _isLoading = false;
+        _isBufferingMidPlayback = false;
         _hasError = true;
         _errorMessage = 'No stream URL available for this channel';
       });
@@ -162,11 +189,14 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
 
     setState(() {
       _isLoading = true;
+      _isBufferingMidPlayback = false;
       _hasError = false;
       _errorMessage = '';
+      _loadingElapsedSeconds = 0;
       _showOsd = true;
     });
 
+    _startLoadingTicker();
     _scheduleOsdHide();
 
     // Fast pre-check for local/Tailscale hosts when fallback mirrors exist
@@ -201,8 +231,8 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
 
     _controller = controller;
 
-    // Timeout guard: failover automatically if connection hangs (> 8 seconds)
-    _initTimeoutTimer = Timer(const Duration(seconds: 8), () {
+    // Timeout guard: failover automatically if connection hangs (> 25 seconds)
+    _initTimeoutTimer = Timer(const Duration(seconds: _initTimeoutSeconds), () {
       if (mounted && _controller == controller && _isLoading) {
         _handleStreamFailure('Connection timed out');
       }
@@ -210,9 +240,11 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
 
     controller.initialize().then((_) {
       _initTimeoutTimer?.cancel();
+      _stopLoadingTicker();
       if (!mounted || _controller != controller) return;
       setState(() {
         _isLoading = false;
+        _isBufferingMidPlayback = false;
         _hasError = false;
       });
       controller.play();
@@ -226,6 +258,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
       }
     }).catchError((error) {
       _initTimeoutTimer?.cancel();
+      _stopLoadingTicker();
       if (!mounted || _controller != controller) return;
       _handleStreamFailure('Connection error: $error');
     });
@@ -233,13 +266,22 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
 
   void _checkStreamHealth() {
     final c = _controller;
-    if (c != null && c.value.hasError && mounted && !_hasError) {
+    if (c == null || !mounted) return;
+    if (c.value.hasError && !_hasError) {
       _handleStreamFailure(c.value.errorDescription ?? 'Playback error');
+      return;
+    }
+    final buffering = c.value.isBuffering && !_isLoading && !_hasError;
+    if (buffering != _isBufferingMidPlayback) {
+      setState(() {
+        _isBufferingMidPlayback = buffering;
+      });
     }
   }
 
   void _handleStreamFailure(String errorDetail) {
     _initTimeoutTimer?.cancel();
+    _stopLoadingTicker();
 
     // Attempt next stream mirror automatically
     if (_currentStreamIndex + 1 < _currentChannel.streams.length) {
@@ -253,6 +295,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
     } else {
       setState(() {
         _isLoading = false;
+        _isBufferingMidPlayback = false;
         _hasError = true;
         _errorMessage = 'Stream unavailable (${_currentChannel.streams.length} mirror${_currentChannel.streams.length > 1 ? 's' : ''} tried).';
         _showOsd = true;
@@ -577,6 +620,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
   @override
   void dispose() {
     _initTimeoutTimer?.cancel();
+    _stopLoadingTicker();
     _osdTimer?.cancel();
     _hudTimer?.cancel();
     _bottomBarTimer?.cancel();
@@ -757,28 +801,110 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
                   ),
                 ),
 
-              // 3. Loading Spinner
+              // 3. Netflix / Prime Video Style Loading Overlay
               if (_isLoading)
                 Container(
-                  color: Colors.black45,
-                  child: const Center(
+                  color: Colors.black87,
+                  child: Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        CircularProgressIndicator(
-                          strokeWidth: 3,
-                          color: TVTheme.focusColor,
-                        ),
-                        SizedBox(height: 16),
+                        if (_currentChannel.logo.isNotEmpty)
+                          Container(
+                            width: 150,
+                            height: 92,
+                            padding: const EdgeInsets.all(12),
+                            margin: const EdgeInsets.only(bottom: 18),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.08),
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: Colors.white.withOpacity(0.14),
+                              ),
+                            ),
+                            child: _currentChannel.logo.startsWith('assets/')
+                                ? Image.asset(
+                                    _currentChannel.logo,
+                                    fit: BoxFit.contain,
+                                  )
+                                : CachedNetworkImage(
+                                    imageUrl: _currentChannel.logo,
+                                    fit: BoxFit.contain,
+                                    httpHeaders: const {
+                                      'User-Agent':
+                                          'Mozilla/5.0 (Linux; Android 12; Android TV; Build/STT2.220920.015) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                                    },
+                                    errorWidget: (context, url, error) =>
+                                        const Icon(
+                                      Icons.live_tv_rounded,
+                                      size: 42,
+                                      color: Colors.white70,
+                                    ),
+                                  ),
+                          ),
                         Text(
-                          'Connecting to live broadcast...',
-                          style: TextStyle(
+                          _currentChannel.name,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 16,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.3,
+                          ),
+                        ),
+                        const SizedBox(height: 22),
+                        const SizedBox(
+                          width: 30,
+                          height: 30,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 3,
+                            color: TVTheme.focusColor,
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        SizedBox(
+                          width: 240,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: LinearProgressIndicator(
+                              minHeight: 4,
+                              value: (_loadingElapsedSeconds / _initTimeoutSeconds)
+                                  .clamp(0.06, 0.95),
+                              backgroundColor: Colors.white12,
+                              valueColor: const AlwaysStoppedAnimation<Color>(
+                                TVTheme.focusColor,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        Text(
+                          _loadingElapsedSeconds < 4
+                              ? 'Connecting to stream...'
+                              : _loadingElapsedSeconds < 12
+                                  ? 'Please wait... Buffering live stream (${_loadingElapsedSeconds}s)'
+                                  : 'Please wait... Taking a little longer than usual (${_loadingElapsedSeconds}s)',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white.withOpacity(0.85),
+                            fontSize: 15,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
                       ],
+                    ),
+                  ),
+                ),
+
+              // 3b. Subtle Mid-Playback Re-buffering Indicator
+              if (!_isLoading && !_hasError && _isBufferingMidPlayback)
+                const Center(
+                  child: SizedBox(
+                    width: 42,
+                    height: 42,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 3.2,
+                      color: TVTheme.focusColor,
                     ),
                   ),
                 ),
