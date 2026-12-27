@@ -26,10 +26,10 @@ class TVTheme {
   static const Color glassBorder = Color(0x1AFFFFFF);
   static const Color cardBorder = Color(0x14FFFFFF);
 
-  // Typography Colors
+  // Typography Colors (WCAG AA 4.5:1+ contrast on dark TV surfaces)
   static const Color textPrimary = Color(0xFFF5F5F7);
-  static const Color textSecondary = Color(0xA6F5F5F7); // ~65% opacity
-  static const Color textMuted = Color(0x6BF5F5F7);     // ~42% opacity
+  static const Color textSecondary = Color(0xD1F5F5F7); // ~82% opacity
+  static const Color textMuted = Color(0xA6F5F5F7);     // ~65% opacity
 
   static ThemeData get theme {
     return ThemeData(

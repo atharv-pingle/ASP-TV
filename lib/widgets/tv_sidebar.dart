@@ -367,9 +367,12 @@ class _TVSidebarItemState extends State<_TVSidebarItem> {
             ),
             child: Row(
               children: [
-                Text(
-                  widget.category.icon,
-                  style: const TextStyle(fontSize: 17),
+                Icon(
+                  LanguageCategory.iconFor(widget.category.code),
+                  size: 19,
+                  color: _isFocused
+                      ? Colors.black87
+                      : LanguageCategory.colorFor(widget.category.code),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -531,9 +534,14 @@ class _TVGenreItemState extends State<_TVGenreItem> {
             ),
             child: Row(
               children: [
-                Text(
-                  widget.genre.icon,
-                  style: const TextStyle(fontSize: 14),
+                Icon(
+                  GenreCategory.iconFor(widget.genre.code),
+                  size: 16,
+                  color: _isFocused
+                      ? Colors.black87
+                      : active
+                          ? TVTheme.focusColor
+                          : TVTheme.textSecondary,
                 ),
                 const SizedBox(width: 8),
                 Expanded(

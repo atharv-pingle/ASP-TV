@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class LanguageCategory {
   final String code;
   final String name;
@@ -12,6 +14,48 @@ class LanguageCategory {
     this.count = 0,
     this.genres = const [],
   });
+
+  static IconData iconFor(String code) {
+    switch (code) {
+      case 'fav':
+        return Icons.star_rounded;
+      case 'all':
+        return Icons.bolt_rounded;
+      case 'mar':
+        return Icons.flag_rounded;
+      case 'hin':
+        return Icons.translate_rounded;
+      case 'eng':
+        return Icons.public_rounded;
+      case 'kids':
+        return Icons.child_care_rounded;
+      case 'infotainment':
+        return Icons.explore_rounded;
+      default:
+        return Icons.live_tv_rounded;
+    }
+  }
+
+  static Color colorFor(String code) {
+    switch (code) {
+      case 'fav':
+        return const Color(0xFFFFD60A);
+      case 'all':
+        return const Color(0xFF38BDF8);
+      case 'mar':
+        return const Color(0xFFFB7185);
+      case 'hin':
+        return const Color(0xFFFB923C);
+      case 'eng':
+        return const Color(0xFF34D399);
+      case 'kids':
+        return const Color(0xFFC084FC);
+      case 'infotainment':
+        return const Color(0xFF60A5FA);
+      default:
+        return const Color(0xFF38BDF8);
+    }
+  }
 
   static const List<LanguageCategory> defaultCategories = [
     LanguageCategory(code: 'fav', name: 'Favorites & Recents', icon: '⭐'),
@@ -36,6 +80,21 @@ class GenreCategory {
     required this.icon,
     this.count = 0,
   });
+
+  static IconData iconFor(String code) {
+    switch (code) {
+      case 'news':
+        return Icons.newspaper_rounded;
+      case 'entertainment':
+        return Icons.theater_comedy_rounded;
+      case 'movies':
+        return Icons.movie_rounded;
+      case 'music':
+        return Icons.music_note_rounded;
+      default:
+        return Icons.tv_rounded;
+    }
+  }
 
   static const List<GenreCategory> defaultGenres = [
     GenreCategory(code: 'news', name: 'News', icon: '📰'),

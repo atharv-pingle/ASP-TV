@@ -165,9 +165,10 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
           Expanded(
             child: Row(
               children: [
-                Text(
-                  activeCat.icon,
-                  style: const TextStyle(fontSize: 20),
+                Icon(
+                  LanguageCategory.iconFor(activeCat.code),
+                  size: 22,
+                  color: LanguageCategory.colorFor(activeCat.code),
                 ),
                 const SizedBox(width: 8),
                 Flexible(
@@ -432,7 +433,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
       orElse: () => categories.first,
     );
     final recents = service.recentChannels;
-    final discoverChannels = service.discoverOnNowChannels;
+    final discoverChannels = recents.take(10).toList();
     final showDiscoverRow = service.selectedLanguage == 'all' &&
         service.selectedCategory == 'all' &&
         service.searchQuery.trim().isEmpty &&
@@ -739,7 +740,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                                     const Icon(Icons.play_arrow_rounded, size: 20, color: TVTheme.focusColor),
                                     const SizedBox(width: 6),
                                     const Text(
-                                      'Continue Watching / On Now',
+                                      'Continue Watching',
                                       style: TextStyle(
                                         fontSize: 15,
                                         fontWeight: FontWeight.w800,
@@ -749,7 +750,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                                     ),
                                     const SizedBox(width: 8),
                                     Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                       decoration: BoxDecoration(
                                         color: TVTheme.focusColor.withOpacity(0.14),
                                         borderRadius: BorderRadius.circular(8),
@@ -757,7 +758,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                                       child: const Text(
                                         'LIVE EPG',
                                         style: TextStyle(
-                                          fontSize: 10,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.w800,
                                           color: TVTheme.focusColor,
                                         ),
@@ -769,7 +770,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                             ),
                             SliverToBoxAdapter(
                               child: SizedBox(
-                                height: 146,
+                                height: 158,
                                 child: ListView.separated(
                                   scrollDirection: Axis.horizontal,
                                   padding: const EdgeInsets.fromLTRB(24, 6, 24, 14),
@@ -778,11 +779,9 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                                   itemBuilder: (context, index) {
                                     final ch = discoverChannels[index];
                                     final prog = EpgService.instance.getCurrentProgram(ch);
-                                    final isRecent = recents.any((r) => r.id == ch.id);
                                     return _DiscoverOnNowCard(
                                       channel: ch,
                                       program: prog,
-                                      isRecent: isRecent,
                                       autoFocus: index == 0,
                                       focusNode: index == 0 ? _firstCardFocusNode : null,
                                       onLeftToSidebar: index == 0
@@ -794,6 +793,20 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                                       onSelect: () => _openPlayer(ch, discoverChannels),
                                     );
                                   },
+                                ),
+                              ),
+                            ),
+                            const SliverToBoxAdapter(
+                              child: Padding(
+                                padding: EdgeInsets.fromLTRB(24, 4, 24, 8),
+                                child: Text(
+                                  'All Channels',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w800,
+                                    color: TVTheme.textPrimary,
+                                    letterSpacing: 0.2,
+                                  ),
                                 ),
                               ),
                             ),
@@ -884,7 +897,6 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
 class _DiscoverOnNowCard extends StatefulWidget {
   final Channel channel;
   final EpgProgram? program;
-  final bool isRecent;
   final bool autoFocus;
   final FocusNode? focusNode;
   final VoidCallback? onLeftToSidebar;
@@ -896,7 +908,6 @@ class _DiscoverOnNowCard extends StatefulWidget {
   const _DiscoverOnNowCard({
     required this.channel,
     required this.program,
-    required this.isRecent,
     required this.autoFocus,
     this.focusNode,
     this.onLeftToSidebar,
@@ -950,7 +961,11 @@ class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
     final prog = widget.program;
     final progress = prog?.progress ?? 0.0;
 
-    return Focus(
+    return RepaintBoundary(
+      child: Semantics(
+        button: true,
+        label: widget.channel.name,
+        child: Focus(
       focusNode: _node,
       autofocus: widget.autoFocus,
       onKeyEvent: (node, event) {
@@ -981,7 +996,7 @@ class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
           duration: const Duration(milliseconds: 150),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 150),
-            width: 268,
+            width: 288,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -1009,10 +1024,11 @@ class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      width: 44,
-                      height: 32,
+                      width: 48,
+                      height: 36,
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
                         color: Colors.black.withOpacity(0.35),
@@ -1036,33 +1052,21 @@ class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            widget.channel.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                            ),
-                          ),
-                          Text(
-                            widget.isRecent ? 'Recently Watched' : widget.channel.languageName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 10,
-                              color: TVTheme.textMuted,
-                            ),
-                          ),
-                        ],
+                      child: Text(
+                        widget.channel.name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          height: 1.25,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
+                    const SizedBox(width: 6),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                       decoration: BoxDecoration(
                         color: TVTheme.liveGreen.withOpacity(0.15),
                         borderRadius: BorderRadius.circular(6),
@@ -1071,8 +1075,8 @@ class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Container(
-                            width: 5,
-                            height: 5,
+                            width: 6,
+                            height: 6,
                             decoration: const BoxDecoration(
                               color: TVTheme.liveGreen,
                               shape: BoxShape.circle,
@@ -1082,7 +1086,7 @@ class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
                           const Text(
                             'LIVE',
                             style: TextStyle(
-                              fontSize: 9,
+                              fontSize: 12,
                               fontWeight: FontWeight.w800,
                               color: TVTheme.liveGreen,
                             ),
@@ -1107,7 +1111,7 @@ class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(3),
                   child: LinearProgressIndicator(
-                    minHeight: 3.5,
+                    minHeight: 4,
                     value: prog != null ? progress : 1.0,
                     backgroundColor: Colors.white12,
                     valueColor: AlwaysStoppedAnimation<Color>(
@@ -1119,7 +1123,7 @@ class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
                 Text(
                   prog != null ? prog.timeFormatted : '24/7 Live Stream',
                   style: const TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     color: TVTheme.textMuted,
                   ),
                 ),
@@ -1127,6 +1131,8 @@ class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
             ),
           ),
         ),
+      ),
+    ),
       ),
     );
   }

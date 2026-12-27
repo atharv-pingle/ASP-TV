@@ -219,7 +219,11 @@ class _TVChannelCardState extends State<TVChannelCard> {
 
   @override
   Widget build(BuildContext context) {
-    return Focus(
+    return RepaintBoundary(
+      child: Semantics(
+        button: true,
+        label: widget.channel.name,
+        child: Focus(
       focusNode: _effectiveFocusNode,
       autofocus: widget.autoFocus,
       onKeyEvent: (node, event) {
@@ -367,10 +371,10 @@ class _TVChannelCardState extends State<TVChannelCard> {
                                   overflow: TextOverflow.ellipsis,
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w500,
                                     color: _isFocused
-                                        ? Colors.white.withOpacity(0.85)
+                                        ? Colors.white.withOpacity(0.9)
                                         : TVTheme.textMuted,
                                   ),
                                 ),
@@ -406,6 +410,8 @@ class _TVChannelCardState extends State<TVChannelCard> {
             ),
           ),
         ),
+      ),
+    ),
       ),
     );
   }
