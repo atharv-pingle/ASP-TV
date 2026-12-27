@@ -10,7 +10,6 @@ import 'epg_service.dart';
 class ChannelService with ChangeNotifier {
   static const String _favoritesKey = 'tv_favorite_channel_ids';
   static const String _recentChannelsKey = 'tv_recent_channel_ids';
-  static const String _autoResumeKey = 'asp_tv_auto_resume_last_channel';
   static const String _remoteCatalogUrl =
       'https://raw.githubusercontent.com/iptv-org/iptv/master/streams/in.m3u';
 
@@ -21,14 +20,12 @@ class ChannelService with ChangeNotifier {
   String _selectedCategory = 'all';
   String _searchQuery = '';
   bool _isLoading = true;
-  bool _autoResumeLastChannel = false;
 
   List<Channel> get allChannels => _allChannels;
   String get selectedLanguage => _selectedLanguage;
   String get selectedCategory => _selectedCategory;
   String get searchQuery => _searchQuery;
   bool get isLoading => _isLoading;
-  bool get autoResumeLastChannel => _autoResumeLastChannel;
 
   List<Channel> get recentChannels {
     final Map<String, Channel> channelMap = {for (var c in _allChannels) c.id: c};
@@ -70,7 +67,6 @@ class ChannelService with ChangeNotifier {
       final favList = prefs.getStringList(_favoritesKey) ?? [];
       _favoriteIds = favList.toSet();
       _recentChannelIds = prefs.getStringList(_recentChannelsKey) ?? [];
-      _autoResumeLastChannel = prefs.getBool(_autoResumeKey) ?? false;
 
       // 2. Load bundled channels cache
       final jsonString =
@@ -168,17 +164,6 @@ class ChannelService with ChangeNotifier {
   void setSearchQuery(String query) {
     _searchQuery = query;
     notifyListeners();
-  }
-
-  Future<void> toggleAutoResume() async {
-    _autoResumeLastChannel = !_autoResumeLastChannel;
-    notifyListeners();
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_autoResumeKey, _autoResumeLastChannel);
-    } catch (e) {
-      if (kDebugMode) print('Error saving auto-resume preference: $e');
-    }
   }
 
   Future<void> toggleFavorite(Channel channel) async {

@@ -26,14 +26,11 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode(skipTraversal: true, debugLabel: 'SearchInput');
   final FocusNode _searchBarContainerFocusNode = FocusNode(skipTraversal: true, debugLabel: 'SearchBarContainer');
-  final FocusNode _autoResumeFocusNode = FocusNode(skipTraversal: true, debugLabel: 'AutoResumeToggle');
   final FocusNode _firstCardFocusNode = FocusNode(debugLabel: 'FirstCardFocusNode');
   final FocusNode _gridFirstCardFocusNode = FocusNode(debugLabel: 'GridFirstCardFocusNode');
   final ScrollController _scrollController = ScrollController();
   bool _isSearchEditing = false;
   bool _isSearchContainerFocused = false;
-  bool _isAutoResumeFocused = false;
-  bool _didAutoResume = false;
   DateTime? _lastBackPressTime;
   String _currentTime = '';
   Timer? _clockTimer;
@@ -44,17 +41,6 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
     _updateClock();
     _clockTimer = Timer.periodic(const Duration(seconds: 30), (_) => _updateClock());
     widget.channelService.addListener(_onServiceUpdate);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _didAutoResume) return;
-      _didAutoResume = true;
-      if (widget.channelService.autoResumeLastChannel &&
-          widget.channelService.recentChannels.isNotEmpty) {
-        _openPlayer(
-          widget.channelService.recentChannels.first,
-          widget.channelService.allChannels,
-        );
-      }
-    });
   }
 
   void _onServiceUpdate() {
@@ -92,7 +78,6 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
     _searchController.dispose();
     _searchFocusNode.dispose();
     _searchBarContainerFocusNode.dispose();
-    _autoResumeFocusNode.dispose();
     _firstCardFocusNode.dispose();
     _gridFirstCardFocusNode.dispose();
     widget.channelService.removeListener(_onServiceUpdate);
@@ -228,100 +213,10 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
           ),
           const SizedBox(width: 12),
 
-          // Fixed Right Controls: Auto-Resume Toggle + Search Bar + Clock
+          // Fixed Right Controls: Search Bar + Clock
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Auto-Resume Last Channel Toggle Pill
-              Focus(
-                focusNode: _autoResumeFocusNode,
-                onFocusChange: (focused) {
-                  setState(() {
-                    _isAutoResumeFocused = focused;
-                  });
-                },
-                onKeyEvent: (node, event) {
-                  if (event is! KeyDownEvent) return KeyEventResult.ignored;
-                  final key = event.logicalKey;
-                  if (key == LogicalKeyboardKey.select ||
-                      key == LogicalKeyboardKey.enter ||
-                      key == LogicalKeyboardKey.numpadEnter ||
-                      key == LogicalKeyboardKey.space ||
-                      key == LogicalKeyboardKey.gameButtonA ||
-                      key.keyId == 0x00100000017 ||
-                      key.keyId == 0x00100000042) {
-                    service.toggleAutoResume();
-                    return KeyEventResult.handled;
-                  }
-                  if (key == LogicalKeyboardKey.arrowRight) {
-                    _searchBarContainerFocusNode.requestFocus();
-                    return KeyEventResult.handled;
-                  }
-                  if (key == LogicalKeyboardKey.arrowLeft) {
-                    _sidebarKey.currentState?.focusActive();
-                    return KeyEventResult.handled;
-                  }
-                  if (key == LogicalKeyboardKey.arrowDown) {
-                    _scrollToTop();
-                    _firstCardFocusNode.requestFocus();
-                    return KeyEventResult.handled;
-                  }
-                  return KeyEventResult.ignored;
-                },
-                child: GestureDetector(
-                  onTap: () => service.toggleAutoResume(),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 150),
-                    height: 38,
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    decoration: BoxDecoration(
-                      color: _isAutoResumeFocused
-                          ? const Color(0xFF262832)
-                          : (service.autoResumeLastChannel
-                              ? TVTheme.liveGreen.withOpacity(0.14)
-                              : Colors.white.withOpacity(0.04)),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: _isAutoResumeFocused
-                            ? Colors.white
-                            : (service.autoResumeLastChannel
-                                ? TVTheme.liveGreen.withOpacity(0.55)
-                                : Colors.white12),
-                        width: _isAutoResumeFocused ? 2 : 1,
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          service.autoResumeLastChannel
-                              ? Icons.play_circle_filled_rounded
-                              : Icons.play_circle_outline_rounded,
-                          size: 16,
-                          color: service.autoResumeLastChannel
-                              ? TVTheme.liveGreen
-                              : TVTheme.textSecondary,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          service.autoResumeLastChannel ? 'Auto-Resume: ON' : 'Auto-Resume: OFF',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: _isAutoResumeFocused
-                                ? Colors.white
-                                : (service.autoResumeLastChannel
-                                    ? TVTheme.liveGreen
-                                    : TVTheme.textSecondary),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-
               // Search Bar with Remote-Aware Focus & Escaping (TV Focus Button Pattern)
               Focus(
                 focusNode: _searchBarContainerFocusNode,
@@ -368,7 +263,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                   }
 
                   if (key == LogicalKeyboardKey.arrowLeft) {
-                    _autoResumeFocusNode.requestFocus();
+                    _sidebarKey.currentState?.focusActive();
                     return KeyEventResult.handled;
                   }
 
@@ -874,10 +769,10 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                             ),
                             SliverToBoxAdapter(
                               child: SizedBox(
-                                height: 132,
+                                height: 146,
                                 child: ListView.separated(
                                   scrollDirection: Axis.horizontal,
-                                  padding: const EdgeInsets.fromLTRB(24, 2, 24, 12),
+                                  padding: const EdgeInsets.fromLTRB(24, 6, 24, 14),
                                   itemCount: discoverChannels.length,
                                   separatorBuilder: (_, __) => const SizedBox(width: 14),
                                   itemBuilder: (context, index) {
