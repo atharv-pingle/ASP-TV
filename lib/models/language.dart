@@ -17,6 +17,8 @@ class LanguageCategory {
 
   static IconData iconFor(String code) {
     switch (code) {
+      case 'discover':
+        return Icons.auto_awesome_rounded;
       case 'fav':
         return Icons.star_rounded;
       case 'all':
@@ -38,6 +40,8 @@ class LanguageCategory {
 
   static Color colorFor(String code) {
     switch (code) {
+      case 'discover':
+        return const Color(0xFF38BDF8);
       case 'fav':
         return const Color(0xFFFFD60A);
       case 'all':
@@ -58,6 +62,7 @@ class LanguageCategory {
   }
 
   static const List<LanguageCategory> defaultCategories = [
+    LanguageCategory(code: 'discover', name: 'Discover', icon: '✨'),
     LanguageCategory(code: 'fav', name: 'Favorites & Recents', icon: '⭐'),
     LanguageCategory(code: 'all', name: 'All Channels', icon: '⚡'),
     LanguageCategory(code: 'mar', name: 'Marathi', icon: '🚩'),

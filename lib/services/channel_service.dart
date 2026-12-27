@@ -253,7 +253,9 @@ class ChannelService with ChangeNotifier {
       int count = 0;
       List<GenreCategory> genres = [];
 
-      if (cat.code == 'all') {
+      if (cat.code == 'discover') {
+        count = _allChannels.where((c) => EpgService.instance.getCurrentProgram(c) != null).length;
+      } else if (cat.code == 'all') {
         count = _allChannels.length;
       } else if (cat.code == 'fav') {
         count = _favoriteIds.length;

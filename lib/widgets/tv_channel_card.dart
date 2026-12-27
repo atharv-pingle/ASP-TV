@@ -36,7 +36,7 @@ class TVChannelCard extends StatefulWidget {
 }
 
 class _TVChannelCardState extends State<TVChannelCard> {
-  late final FocusNode _effectiveFocusNode;
+  late FocusNode _effectiveFocusNode;
   bool _isFocused = false;
   Timer? _longPressTimer;
   bool _longPressTriggered = false;
@@ -47,6 +47,21 @@ class _TVChannelCardState extends State<TVChannelCard> {
     super.initState();
     _effectiveFocusNode = widget.focusNode ?? FocusNode(debugLabel: 'Card_${widget.channel.id}');
     _effectiveFocusNode.addListener(_handleFocusChange);
+    _isFocused = _effectiveFocusNode.hasFocus;
+  }
+
+  @override
+  void didUpdateWidget(covariant TVChannelCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.focusNode != oldWidget.focusNode) {
+      _effectiveFocusNode.removeListener(_handleFocusChange);
+      if (oldWidget.focusNode == null) {
+        _effectiveFocusNode.dispose();
+      }
+      _effectiveFocusNode = widget.focusNode ?? FocusNode(debugLabel: 'Card_${widget.channel.id}');
+      _effectiveFocusNode.addListener(_handleFocusChange);
+      _isFocused = _effectiveFocusNode.hasFocus;
+    }
   }
 
   void _handleFocusChange() {
