@@ -275,12 +275,24 @@ class _TVQuickGuideState extends State<TVQuickGuide> {
                             height: 34,
                             child: ch.logo.isNotEmpty
                                 ? (ch.logo.startsWith('assets/')
-                                    ? Image.asset(ch.logo, fit: BoxFit.contain)
+                                    ? Image.asset(
+                                        ch.logo,
+                                        fit: BoxFit.contain,
+                                        errorBuilder: (context, error, stackTrace) => const Icon(
+                                          Icons.live_tv_rounded,
+                                          size: 18,
+                                          color: TVTheme.focusColor,
+                                        ),
+                                      )
                                     : CachedNetworkImage(
                                         imageUrl: ch.logo,
                                         fit: BoxFit.contain,
                                         memCacheWidth: 200,
                                         memCacheHeight: 200,
+                                        httpHeaders: const {
+                                          'User-Agent':
+                                              'Mozilla/5.0 (Linux; Android 12; Android TV; Build/STT2.220920.015) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                                        },
                                         errorWidget: (context, url, error) => const Icon(
                                           Icons.live_tv_rounded,
                                           size: 18,
@@ -320,7 +332,7 @@ class _TVQuickGuideState extends State<TVQuickGuide> {
                                     style: TextStyle(
                                       fontSize: 11,
                                       color: isFocused
-                                          ? Colors.black54
+                                          ? Colors.black87
                                           : TVTheme.textMuted,
                                     ),
                                   ),
@@ -332,7 +344,7 @@ class _TVQuickGuideState extends State<TVQuickGuide> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                               decoration: BoxDecoration(
-                                color: isFocused ? Colors.black87 : TVTheme.accentRed,
+                                color: isFocused ? Colors.black87 : const Color(0xFFC62828),
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(

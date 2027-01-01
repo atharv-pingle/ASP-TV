@@ -26,8 +26,12 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode(skipTraversal: true, debugLabel: 'SearchInput');
   final FocusNode _searchBarContainerFocusNode = FocusNode(skipTraversal: true, debugLabel: 'SearchBarContainer');
+  final FocusNode _searchClearFocusNode = FocusNode(debugLabel: 'SearchClearButton');
   final FocusNode _discoverFirstFocusNode = FocusNode(debugLabel: 'DiscoverFirstFocusNode');
+  final FocusNode _discoverSecondShelfFocusNode = FocusNode(debugLabel: 'DiscoverSecondShelfFocusNode');
+  final FocusNode _discoverThirdShelfFocusNode = FocusNode(debugLabel: 'DiscoverThirdShelfFocusNode');
   final FocusNode _firstCardFocusNode = FocusNode(debugLabel: 'FirstCardFocusNode');
+  final FocusNode _firstRecentCardFocusNode = FocusNode(debugLabel: 'FirstRecentCardFocusNode');
   final ScrollController _scrollController = ScrollController();
   bool _isSearchEditing = false;
   bool _isSearchContainerFocused = false;
@@ -41,6 +45,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
     _updateClock();
     _clockTimer = Timer.periodic(const Duration(seconds: 30), (_) => _updateClock());
     widget.channelService.addListener(_onServiceUpdate);
+    EpgService.instance.addListener(_onServiceUpdate);
   }
 
   void _onServiceUpdate() {
@@ -78,10 +83,51 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
     _searchController.dispose();
     _searchFocusNode.dispose();
     _searchBarContainerFocusNode.dispose();
+    _searchClearFocusNode.dispose();
     _discoverFirstFocusNode.dispose();
+    _discoverSecondShelfFocusNode.dispose();
+    _discoverThirdShelfFocusNode.dispose();
     _firstCardFocusNode.dispose();
+    _firstRecentCardFocusNode.dispose();
     widget.channelService.removeListener(_onServiceUpdate);
+    EpgService.instance.removeListener(_onServiceUpdate);
     super.dispose();
+  }
+
+  void _focusFirstContentCard(
+    ChannelService service,
+    List<Channel> recents,
+    List<Channel> channels,
+  ) {
+    final isQueryEmpty = service.searchQuery.trim().isEmpty;
+    final hasTopShelf = (service.selectedLanguage == 'discover' && isQueryEmpty) ||
+        (service.selectedLanguage == 'all' &&
+            service.selectedCategory == 'all' &&
+            isQueryEmpty &&
+            recents.isNotEmpty);
+
+    if (hasTopShelf &&
+        _discoverFirstFocusNode.context != null &&
+        _discoverFirstFocusNode.canRequestFocus) {
+      _discoverFirstFocusNode.requestFocus();
+      return;
+    }
+
+    if (service.selectedLanguage == 'fav' && isQueryEmpty) {
+      final node = service.favoriteChannels.isNotEmpty
+          ? _firstCardFocusNode
+          : _firstRecentCardFocusNode;
+      if (node.context != null && node.canRequestFocus) {
+        node.requestFocus();
+      }
+      return;
+    }
+
+    if (channels.isNotEmpty &&
+        _firstCardFocusNode.context != null &&
+        _firstCardFocusNode.canRequestFocus) {
+      _firstCardFocusNode.requestFocus();
+    }
   }
 
   void _openPlayer(Channel channel, List<Channel> currentList) async {
@@ -110,16 +156,11 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
       }
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        final targetNode = (widget.channelService.selectedLanguage == 'discover' ||
-                (widget.channelService.selectedLanguage == 'all' &&
-                    widget.channelService.selectedCategory == 'all' &&
-                    widget.channelService.searchQuery.trim().isEmpty &&
-                    widget.channelService.recentChannels.isNotEmpty))
-            ? _discoverFirstFocusNode
-            : _firstCardFocusNode;
-        if (targetNode.canRequestFocus) {
-          targetNode.requestFocus();
-        }
+        _focusFirstContentCard(
+          widget.channelService,
+          widget.channelService.recentChannels,
+          widget.channelService.filteredChannels,
+        );
       });
     }
   }
@@ -149,7 +190,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
     ChannelService service,
   ) {
     return Container(
-      height: 68,
+      height: 76,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
       decoration: BoxDecoration(
         color: TVTheme.background,
@@ -201,23 +242,32 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                   ),
                 ),
                 const SizedBox(width: 10),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.05),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: TVTheme.focusColor.withOpacity(0.4), width: 1.0),
-                  ),
-                  child: Text(
-                    activeCat.code == 'discover'
-                        ? 'Live EPG'
-                        : activeCat.code == 'fav'
-                            ? '${service.favoriteChannels.length} Fav • ${recents.length} Recent'
-                            : '${channels.length} Channels',
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: TVTheme.focusColor,
+                Flexible(
+                  fit: FlexFit.loose,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.05),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: TVTheme.focusColor.withOpacity(0.4), width: 1.0),
+                    ),
+                    child: Text(
+                      activeCat.code == 'discover'
+                          ? (service.searchQuery.trim().isEmpty
+                              ? 'Live EPG'
+                              : '${channels.length} Channels')
+                          : activeCat.code == 'fav'
+                              ? (service.searchQuery.trim().isEmpty
+                                  ? '${service.favoriteChannels.length} Fav • ${recents.length} Recent'
+                                  : '${channels.length} Channels')
+                              : '${channels.length} Channels',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: TVTheme.focusColor,
+                      ),
                     ),
                   ),
                 ),
@@ -251,7 +301,8 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                     }
                     if (key == LogicalKeyboardKey.arrowDown) {
                       _exitSearchEditing();
-                      _firstCardFocusNode.requestFocus();
+                      _scrollToTop();
+                      _focusFirstContentCard(service, recents, channels);
                       return KeyEventResult.handled;
                     }
                     return KeyEventResult.ignored;
@@ -271,16 +322,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
 
                   if (key == LogicalKeyboardKey.arrowDown) {
                     _scrollToTop();
-                    final hasTopShelf = service.selectedLanguage == 'discover' ||
-                        (service.selectedLanguage == 'all' &&
-                            service.selectedCategory == 'all' &&
-                            service.searchQuery.trim().isEmpty &&
-                            recents.isNotEmpty);
-                    if (hasTopShelf && _discoverFirstFocusNode.canRequestFocus) {
-                      _discoverFirstFocusNode.requestFocus();
-                    } else {
-                      _firstCardFocusNode.requestFocus();
-                    }
+                    _focusFirstContentCard(service, recents, channels);
                     return KeyEventResult.handled;
                   }
 
@@ -304,10 +346,10 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                           : Colors.white.withOpacity(0.04),
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: _isSearchContainerFocused
-                            ? Colors.white
-                            : (_isSearchEditing ? TVTheme.focusColor : Colors.white12),
-                        width: _isSearchContainerFocused ? 2 : 1,
+                        color: _isSearchEditing
+                            ? TVTheme.focusColor
+                            : (_isSearchContainerFocused ? Colors.white : Colors.white12),
+                        width: (_isSearchContainerFocused || _isSearchEditing) ? 2 : 1,
                       ),
                       boxShadow: _isSearchContainerFocused
                           ? [
@@ -335,7 +377,14 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                                   textInputAction: TextInputAction.search,
                                   onSubmitted: (_) {
                                     _exitSearchEditing();
-                                    FocusScope.of(context).nextFocus();
+                                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                                      if (!mounted) return;
+                                      _focusFirstContentCard(
+                                        service,
+                                        service.recentChannels,
+                                        service.filteredChannels,
+                                      );
+                                    });
                                   },
                                   onChanged: (val) => service.setSearchQuery(val),
                                   style: const TextStyle(fontSize: 14, color: Colors.white),
@@ -364,14 +413,54 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                                 ),
                         ),
                         if (_searchController.text.isNotEmpty)
-                          GestureDetector(
-                            onTap: () {
-                              _searchController.clear();
-                              service.setSearchQuery('');
+                          Focus(
+                            canRequestFocus: false,
+                            onKeyEvent: (node, event) {
+                              if (event is! KeyDownEvent) return KeyEventResult.ignored;
+                              final key = event.logicalKey;
+                              if (key == LogicalKeyboardKey.select ||
+                                  key == LogicalKeyboardKey.enter ||
+                                  key == LogicalKeyboardKey.numpadEnter ||
+                                  key == LogicalKeyboardKey.space ||
+                                  key == LogicalKeyboardKey.gameButtonA ||
+                                  key.keyId == 0x00100000017 ||
+                                  key.keyId == 0x00100000042) {
+                                _searchController.clear();
+                                service.setSearchQuery('');
+                                if (_isSearchEditing) {
+                                  _exitSearchEditing();
+                                } else {
+                                  _searchBarContainerFocusNode.requestFocus();
+                                }
+                                return KeyEventResult.handled;
+                              }
+                              if (key == LogicalKeyboardKey.arrowLeft) {
+                                _searchBarContainerFocusNode.requestFocus();
+                                return KeyEventResult.handled;
+                              }
+                              if (key == LogicalKeyboardKey.arrowDown) {
+                                _scrollToTop();
+                                _focusFirstContentCard(service, recents, channels);
+                                return KeyEventResult.handled;
+                              }
+                              return KeyEventResult.ignored;
                             },
-                            child: const Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 4),
-                              child: Icon(Icons.clear_rounded, size: 16, color: TVTheme.textMuted),
+                            child: IconButton(
+                              focusNode: _searchClearFocusNode,
+                              onPressed: () {
+                                _searchController.clear();
+                                service.setSearchQuery('');
+                                if (_isSearchEditing) {
+                                  _exitSearchEditing();
+                                } else {
+                                  _searchBarContainerFocusNode.requestFocus();
+                                }
+                              },
+                              tooltip: 'Clear search',
+                              padding: EdgeInsets.zero,
+                              constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
+                              icon: const Icon(Icons.clear_rounded, size: 16, color: TVTheme.textMuted),
+                              focusColor: TVTheme.focusColor.withOpacity(0.25),
                             ),
                           )
                         else if (_isSearchContainerFocused && !_isSearchEditing)
@@ -383,7 +472,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                             ),
                             child: const Text(
                               'OK',
-                              style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.white),
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
                             ),
                           ),
                       ],
@@ -464,13 +553,18 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
       ];
     }
 
+    final shelfNodes = [
+      _discoverFirstFocusNode,
+      _discoverSecondShelfFocusNode,
+      _discoverThirdShelfFocusNode,
+    ];
     final slivers = <Widget>[];
     for (int sIdx = 0; sIdx < sections.length; sIdx++) {
       final sec = sections[sIdx];
       slivers.add(
         SliverToBoxAdapter(
           child: Padding(
-            padding: EdgeInsets.fromLTRB(24, sIdx == 0 ? 10 : 4, 24, 8),
+            padding: EdgeInsets.fromLTRB(24, sIdx == 0 ? 10 : 4, 24, 6),
             child: Row(
               children: [
                 Icon(sec.icon, size: 19, color: TVTheme.focusColor),
@@ -492,28 +586,43 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
       slivers.add(
         SliverToBoxAdapter(
           child: SizedBox(
-            height: 156,
+            height: 168,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.fromLTRB(24, 6, 24, 14),
+              padding: const EdgeInsets.fromLTRB(24, 10, 24, 14),
               itemCount: sec.list.length,
               separatorBuilder: (_, __) => const SizedBox(width: 14),
               itemBuilder: (context, index) {
                 final ch = sec.list[index];
                 final prog = EpgService.instance.getCurrentProgram(ch);
                 return _DiscoverOnNowCard(
+                  key: ValueKey('discover_${sIdx}_${ch.id}'),
                   channel: ch,
                   program: prog,
                   autoFocus: sIdx == 0 && index == 0,
-                  focusNode: (sIdx == 0 && index == 0) ? _discoverFirstFocusNode : null,
+                  focusNode: index == 0 ? shelfNodes[sIdx] : null,
                   onLeftToSidebar: index == 0
                       ? () => _sidebarKey.currentState?.focusActive()
                       : null,
                   onUpToSearch: sIdx == 0
                       ? () => _searchBarContainerFocusNode.requestFocus()
+                      : () {
+                          final prevNode = shelfNodes[sIdx - 1];
+                          if (prevNode.context != null && prevNode.canRequestFocus) {
+                            prevNode.requestFocus();
+                          }
+                        },
+                  onDownToGrid: sIdx + 1 < sections.length
+                      ? () {
+                          final nextNode = shelfNodes[sIdx + 1];
+                          if (nextNode.context != null && nextNode.canRequestFocus) {
+                            nextNode.requestFocus();
+                          }
+                        }
                       : null,
                   onFocused: sIdx == 0 ? _scrollToTop : null,
                   onSelect: () => _openPlayer(ch, sec.list),
+                  onToggleFavorite: () => service.toggleFavorite(ch),
                 );
               },
             ),
@@ -538,7 +647,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
               CircularProgressIndicator(color: TVTheme.focusColor),
               SizedBox(height: 16),
               Text(
-                'Loading Indian News Channels...',
+                'Loading ASP TV Channels...',
                 style: TextStyle(color: TVTheme.textSecondary, fontSize: 16),
               ),
             ],
@@ -585,14 +694,20 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
         // 1. Step back from subcategory to parent language
         if (service.selectedCategory != 'all') {
           service.selectCategory('all');
-          _sidebarKey.currentState?.focusActive();
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) return;
+            _sidebarKey.currentState?.focusActive();
+          });
           return;
         }
 
         // 2. Step back from specific language to 'all'
         if (service.selectedLanguage != 'all') {
           service.selectLanguage('all');
-          _sidebarKey.currentState?.focusActive();
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted) return;
+            _sidebarKey.currentState?.focusActive();
+          });
           return;
         }
 
@@ -606,9 +721,11 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                 children: [
                   Icon(Icons.exit_to_app_rounded, color: Colors.white, size: 20),
                   SizedBox(width: 10),
-                  Text(
-                    'Press Back again to exit ASP TV',
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white),
+                  Expanded(
+                    child: Text(
+                      'Press Back again to exit ASP TV',
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white),
+                    ),
                   ),
                 ],
               ),
@@ -643,16 +760,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                 service.selectCategory(genreCode);
               },
               onNavigateToContent: () {
-                final hasTopShelf = service.selectedLanguage == 'discover' ||
-                    (service.selectedLanguage == 'all' &&
-                        service.selectedCategory == 'all' &&
-                        service.searchQuery.trim().isEmpty &&
-                        recents.isNotEmpty);
-                if (hasTopShelf && _discoverFirstFocusNode.canRequestFocus) {
-                  _discoverFirstFocusNode.requestFocus();
-                } else {
-                  _firstCardFocusNode.requestFocus();
-                }
+                _focusFirstContentCard(service, recents, channels);
               },
             ),
 
@@ -662,7 +770,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                 children: [
                   // 1. Content Area (Rendered first, positioned strictly below the fixed header)
                   Positioned(
-                    top: 82,
+                    top: 76,
                     left: 0,
                     right: 0,
                     bottom: 0,
@@ -673,14 +781,14 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                       slivers: [
                         if (service.selectedLanguage == 'discover' && service.searchQuery.trim().isEmpty) ...[
                           ..._buildCompactDiscoverSlivers(service, recents),
-                        ] else if (service.selectedLanguage == 'fav' && service.searchQuery.isEmpty) ...[
+                        ] else if (service.selectedLanguage == 'fav' && service.searchQuery.trim().isEmpty) ...[
                           // SECTION 1: Favorite Channels Header
                           SliverToBoxAdapter(
                             child: Padding(
                               padding: const EdgeInsets.fromLTRB(24, 18, 24, 12),
                               child: Row(
                                 children: [
-                                  const Icon(Icons.star_rounded, size: 20, color: Color(0xFFF59E0B)),
+                                  const Icon(Icons.star_rounded, size: 20, color: TVTheme.gold),
                                   const SizedBox(width: 8),
                                   const Text(
                                     'Favorite Channels',
@@ -701,7 +809,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                                     child: Text(
                                       '${service.favoriteChannels.length}',
                                       style: const TextStyle(
-                                        fontSize: 11,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.bold,
                                         color: TVTheme.focusColor,
                                       ),
@@ -752,6 +860,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                                   (context, index) {
                                     final channel = service.favoriteChannels[index];
                                     return TVChannelCard(
+                                      key: ValueKey('fav_${channel.id}'),
                                       channel: channel,
                                       autoFocus: index == 0,
                                       focusNode: index == 0 ? _firstCardFocusNode : null,
@@ -794,7 +903,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                                     child: Text(
                                       '${recents.length}',
                                       style: const TextStyle(
-                                        fontSize: 11,
+                                        fontSize: 12,
                                         fontWeight: FontWeight.bold,
                                         color: TVTheme.focusColor,
                                       ),
@@ -845,10 +954,9 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                                   (context, index) {
                                     final channel = recents[index];
                                     return TVChannelCard(
+                                      key: ValueKey('recent_${channel.id}'),
                                       channel: channel,
-                                      focusNode: (service.favoriteChannels.isEmpty && index == 0)
-                                          ? _firstCardFocusNode
-                                          : null,
+                                      focusNode: index == 0 ? _firstRecentCardFocusNode : null,
                                       onLeftToSidebar: index % 4 == 0 ? () => _sidebarKey.currentState?.focusActive() : null,
                                       onUpToSearch: (service.favoriteChannels.isEmpty && index < 4)
                                           ? () => _searchBarContainerFocusNode.requestFocus()
@@ -902,16 +1010,17 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                             ),
                             SliverToBoxAdapter(
                               child: SizedBox(
-                                height: 158,
+                                height: 168,
                                 child: ListView.separated(
                                   scrollDirection: Axis.horizontal,
-                                  padding: const EdgeInsets.fromLTRB(24, 6, 24, 14),
+                                  padding: const EdgeInsets.fromLTRB(24, 10, 24, 14),
                                   itemCount: discoverChannels.length,
                                   separatorBuilder: (_, __) => const SizedBox(width: 14),
                                   itemBuilder: (context, index) {
                                     final ch = discoverChannels[index];
                                     final prog = EpgService.instance.getCurrentProgram(ch);
                                     return _DiscoverOnNowCard(
+                                      key: ValueKey('continue_${ch.id}'),
                                       channel: ch,
                                       program: prog,
                                       autoFocus: index == 0,
@@ -920,9 +1029,17 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                                           ? () => _sidebarKey.currentState?.focusActive()
                                           : null,
                                       onUpToSearch: () => _searchBarContainerFocusNode.requestFocus(),
-                                      onDownToGrid: () => _firstCardFocusNode.requestFocus(),
+                                      onDownToGrid: channels.isNotEmpty
+                                          ? () {
+                                              if (_firstCardFocusNode.context != null &&
+                                                  _firstCardFocusNode.canRequestFocus) {
+                                                _firstCardFocusNode.requestFocus();
+                                              }
+                                            }
+                                          : null,
                                       onFocused: _scrollToTop,
                                       onSelect: () => _openPlayer(ch, discoverChannels),
+                                      onToggleFavorite: () => service.toggleFavorite(ch),
                                     );
                                   },
                                 ),
@@ -980,6 +1097,7 @@ class _TVHomeScreenState extends State<TVHomeScreen> {
                                   (context, index) {
                                     final channel = channels[index];
                                     return TVChannelCard(
+                                      key: ValueKey('grid_${channel.id}'),
                                       channel: channel,
                                       autoFocus: !showDiscoverRow && index == 0,
                                       focusNode: index == 0 ? _firstCardFocusNode : null,
@@ -1034,8 +1152,10 @@ class _DiscoverOnNowCard extends StatefulWidget {
   final VoidCallback? onDownToGrid;
   final VoidCallback? onFocused;
   final VoidCallback onSelect;
+  final VoidCallback onToggleFavorite;
 
   const _DiscoverOnNowCard({
+    Key? key,
     required this.channel,
     required this.program,
     required this.autoFocus,
@@ -1045,7 +1165,8 @@ class _DiscoverOnNowCard extends StatefulWidget {
     this.onDownToGrid,
     this.onFocused,
     required this.onSelect,
-  });
+    required this.onToggleFavorite,
+  }) : super(key: key);
 
   @override
   State<_DiscoverOnNowCard> createState() => _DiscoverOnNowCardState();
@@ -1054,6 +1175,9 @@ class _DiscoverOnNowCard extends StatefulWidget {
 class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
   late FocusNode _node;
   bool _isFocused = false;
+  Timer? _longPressTimer;
+  bool _longPressTriggered = false;
+  bool _isSelectKeyDown = false;
 
   @override
   void initState() {
@@ -1075,9 +1199,19 @@ class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
       _node.addListener(_onFocusChanged);
       _isFocused = _node.hasFocus;
     }
+    if (widget.channel.id != oldWidget.channel.id) {
+      _longPressTimer?.cancel();
+      _isSelectKeyDown = false;
+      _longPressTriggered = false;
+    }
   }
 
   void _onFocusChanged() {
+    if (!_node.hasFocus) {
+      _longPressTimer?.cancel();
+      _isSelectKeyDown = false;
+      _longPressTriggered = false;
+    }
     if (mounted && _isFocused != _node.hasFocus) {
       setState(() => _isFocused = _node.hasFocus);
       if (_node.hasFocus) widget.onFocused?.call();
@@ -1086,6 +1220,7 @@ class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
 
   @override
   void dispose() {
+    _longPressTimer?.cancel();
     _node.removeListener(_onFocusChanged);
     if (widget.focusNode == null) _node.dispose();
     super.dispose();
@@ -1098,7 +1233,76 @@ class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
         key == LogicalKeyboardKey.space ||
         key == LogicalKeyboardKey.gameButtonA ||
         key.keyId == 0x00100000017 ||
-        key.keyId == 0x00100000042;
+        key.keyId == 0x00100000042 ||
+        key.keyLabel.toLowerCase() == 'select' ||
+        key.keyLabel.toLowerCase() == 'enter';
+  }
+
+  void _onKeyDown(LogicalKeyboardKey key) {
+    if (!_isSelectKey(key)) return;
+    if (_isSelectKeyDown) return;
+    _isSelectKeyDown = true;
+    _longPressTriggered = false;
+    _longPressTimer?.cancel();
+    _longPressTimer = Timer(const Duration(milliseconds: 600), () {
+      if (mounted) {
+        _longPressTriggered = true;
+        widget.onToggleFavorite();
+        _showFavoriteFeedback();
+      }
+    });
+  }
+
+  void _onKeyUp(LogicalKeyboardKey key) {
+    if (!_isSelectKey(key)) return;
+    if (!_isSelectKeyDown) return;
+    _isSelectKeyDown = false;
+    if (_longPressTimer != null && _longPressTimer!.isActive) {
+      _longPressTimer!.cancel();
+    }
+    if (!_longPressTriggered) {
+      widget.onSelect();
+    }
+    _longPressTriggered = false;
+  }
+
+  void _showFavoriteFeedback() {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: const Duration(milliseconds: 1800),
+        backgroundColor: const Color(0xFF1B1C22),
+        behavior: SnackBarBehavior.floating,
+        margin: const EdgeInsets.only(bottom: 24, left: 32, right: 32),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(color: TVTheme.gold.withOpacity(0.5), width: 1.2),
+        ),
+        content: Row(
+          children: [
+            Icon(
+              widget.channel.isFavorite ? Icons.star_rounded : Icons.star_border_rounded,
+              color: widget.channel.isFavorite ? TVTheme.gold : Colors.white70,
+              size: 24,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                widget.channel.isFavorite
+                    ? 'Added "${widget.channel.name}" to Favorites'
+                    : 'Removed "${widget.channel.name}" from Favorites',
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -1114,28 +1318,39 @@ class _DiscoverOnNowCardState extends State<_DiscoverOnNowCard> {
       focusNode: _node,
       autofocus: widget.autoFocus,
       onKeyEvent: (node, event) {
-        if (event is! KeyDownEvent) return KeyEventResult.ignored;
-        final key = event.logicalKey;
-        if (key == LogicalKeyboardKey.arrowLeft && widget.onLeftToSidebar != null) {
-          widget.onLeftToSidebar!();
-          return KeyEventResult.handled;
-        }
-        if (key == LogicalKeyboardKey.arrowUp && widget.onUpToSearch != null) {
-          widget.onUpToSearch!();
-          return KeyEventResult.handled;
-        }
-        if (key == LogicalKeyboardKey.arrowDown && widget.onDownToGrid != null) {
-          widget.onDownToGrid!();
-          return KeyEventResult.handled;
-        }
-        if (_isSelectKey(key)) {
-          widget.onSelect();
-          return KeyEventResult.handled;
+        if (event is KeyDownEvent) {
+          final key = event.logicalKey;
+          if (key == LogicalKeyboardKey.arrowLeft && widget.onLeftToSidebar != null) {
+            widget.onLeftToSidebar!();
+            return KeyEventResult.handled;
+          }
+          if (key == LogicalKeyboardKey.arrowUp && widget.onUpToSearch != null) {
+            widget.onUpToSearch!();
+            return KeyEventResult.handled;
+          }
+          if (key == LogicalKeyboardKey.arrowDown && widget.onDownToGrid != null) {
+            widget.onDownToGrid!();
+            return KeyEventResult.handled;
+          }
+          if (_isSelectKey(key)) {
+            _onKeyDown(key);
+            return KeyEventResult.handled;
+          }
+        } else if (event is KeyUpEvent) {
+          final key = event.logicalKey;
+          if (_isSelectKey(key)) {
+            _onKeyUp(key);
+            return KeyEventResult.handled;
+          }
         }
         return KeyEventResult.ignored;
       },
       child: GestureDetector(
         onTap: widget.onSelect,
+        onLongPress: () {
+          widget.onToggleFavorite();
+          _showFavoriteFeedback();
+        },
         child: AnimatedScale(
           scale: _isFocused ? 1.03 : 1.0,
           duration: const Duration(milliseconds: 150),

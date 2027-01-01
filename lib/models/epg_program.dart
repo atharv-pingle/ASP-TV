@@ -17,7 +17,7 @@ class EpgProgram {
 
   bool get isLive {
     final now = DateTime.now();
-    return now.isAfter(start) && now.isBefore(stop);
+    return !now.isBefore(start) && now.isBefore(stop);
   }
 
   double get progress {

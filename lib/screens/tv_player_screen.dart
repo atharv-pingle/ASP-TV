@@ -57,6 +57,11 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
   Timer? _initTimeoutTimer;
 
   final FocusNode _focusNode = FocusNode();
+  final FocusNode _retryFocusNode = FocusNode(debugLabel: 'RetryStreamFocus');
+  final FocusNode _nextChannelFocusNode = FocusNode(debugLabel: 'NextChannelFocus');
+  final ScrollController _controlBarScrollController = ScrollController();
+  final Map<int, GlobalKey> _controlItemKeys = {};
+  int _errorButtonIndex = 0;
 
   @override
   void initState() {
@@ -93,6 +98,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
     }
     _currentChannel = channel;
     _currentStreamIndex = 0;
+    _currentAudioIndex = 0;
     widget.channelService.recordWatchedChannel(channel);
     _startStream();
   }
@@ -120,10 +126,27 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
   }
 
   bool _isPrivateHost(String host) {
-    return host.startsWith('192.168.') ||
-        host.startsWith('10.') ||
-        host.startsWith('100.') ||
-        host.startsWith('172.');
+    final lower = host.toLowerCase();
+    if (lower == 'localhost' ||
+        lower == '127.0.0.1' ||
+        lower == '::1' ||
+        lower.endsWith('.local')) {
+      return true;
+    }
+    final parts = lower.split('.');
+    if (parts.length == 4) {
+      final octets = parts.map(int.tryParse).toList();
+      if (octets.every((o) => o != null && o >= 0 && o <= 255)) {
+        final a = octets[0]!;
+        final b = octets[1]!;
+        if (a == 10) return true; // 10.0.0.0/8
+        if (a == 127) return true; // 127.0.0.0/8
+        if (a == 192 && b == 168) return true; // 192.168.0.0/16
+        if (a == 172 && b >= 16 && b <= 31) return true; // 172.16.0.0/12
+        if (a == 100 && b >= 64 && b <= 127) return true; // 100.64.0.0/10
+      }
+    }
+    return false;
   }
 
   Future<bool> _canReachLocalHost(Uri uri) async {
@@ -173,6 +196,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
         _isLoading = false;
         _isBufferingMidPlayback = false;
         _hasError = true;
+        _errorButtonIndex = 0;
         _errorMessage = 'No stream URL available for this channel';
       });
       _scheduleOsdHide();
@@ -184,7 +208,16 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
     }
 
     final streamUrl = _currentChannel.streams[_currentStreamIndex].trim();
-    final uri = Uri.parse(streamUrl);
+    late final Uri uri;
+    try {
+      uri = Uri.parse(streamUrl);
+      if (!uri.hasScheme || uri.host.isEmpty) {
+        throw const FormatException('Invalid stream URL');
+      }
+    } catch (e) {
+      _handleStreamFailure('Invalid URL: $e');
+      return;
+    }
     final isLocal = _isPrivateHost(uri.host);
 
     setState(() {
@@ -239,27 +272,26 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
     });
 
     controller.initialize().then((_) {
+      if (!mounted || _controller != controller) return;
       _initTimeoutTimer?.cancel();
       _stopLoadingTicker();
-      if (!mounted || _controller != controller) return;
       setState(() {
         _isLoading = false;
         _isBufferingMidPlayback = false;
         _hasError = false;
+        // Smart promotion: promote working fallback stream to primary (index 0)
+        if (_currentStreamIndex > 0 && _currentStreamIndex < _currentChannel.streams.length) {
+          final workingStream = _currentChannel.streams.removeAt(_currentStreamIndex);
+          _currentChannel.streams.insert(0, workingStream);
+          _currentStreamIndex = 0;
+        }
       });
       controller.play();
       controller.addListener(_checkStreamHealth);
-
-      // Smart promotion: promote working fallback stream to primary (index 0)
-      if (_currentStreamIndex > 0 && _currentStreamIndex < _currentChannel.streams.length) {
-        final workingStream = _currentChannel.streams.removeAt(_currentStreamIndex);
-        _currentChannel.streams.insert(0, workingStream);
-        _currentStreamIndex = 0;
-      }
     }).catchError((error) {
+      if (!mounted || _controller != controller) return;
       _initTimeoutTimer?.cancel();
       _stopLoadingTicker();
-      if (!mounted || _controller != controller) return;
       _handleStreamFailure('Connection error: $error');
     });
   }
@@ -297,10 +329,34 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
         _isLoading = false;
         _isBufferingMidPlayback = false;
         _hasError = true;
+        _errorButtonIndex = 0;
         _errorMessage = 'Stream unavailable (${_currentChannel.streams.length} mirror${_currentChannel.streams.length > 1 ? 's' : ''} tried).';
         _showOsd = true;
       });
     }
+  }
+
+  void _retryStream() {
+    setState(() {
+      _currentStreamIndex = 0;
+    });
+    _focusNode.requestFocus();
+    _startStream();
+  }
+
+  void _scrollControlIntoView(int index) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_showBottomBar) return;
+      final ctx = _controlItemKeys[index]?.currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(
+          ctx,
+          duration: const Duration(milliseconds: 160),
+          curve: Curves.easeOutCubic,
+          alignment: 0.5,
+        );
+      }
+    });
   }
 
   void _cycleStreamMirror() {
@@ -524,6 +580,50 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
       return KeyEventResult.ignored;
     }
 
+    // 1b. When Stream Error Screen is Shown
+    if (_hasError) {
+      if (key == LogicalKeyboardKey.arrowLeft || key == LogicalKeyboardKey.arrowRight) {
+        setState(() {
+          _errorButtonIndex = _errorButtonIndex == 0 ? 1 : 0;
+        });
+        if (_errorButtonIndex == 0) {
+          _retryFocusNode.requestFocus();
+        } else {
+          _nextChannelFocusNode.requestFocus();
+        }
+        return KeyEventResult.handled;
+      }
+
+      if (_isSelectKey(key)) {
+        if (_errorButtonIndex == 0) {
+          _retryStream();
+        } else {
+          _focusNode.requestFocus();
+          _nextChannel();
+        }
+        return KeyEventResult.handled;
+      }
+
+      if (isChannelUp) {
+        _focusNode.requestFocus();
+        _nextChannel();
+        return KeyEventResult.handled;
+      }
+
+      if (isChannelDown) {
+        _focusNode.requestFocus();
+        _prevChannel();
+        return KeyEventResult.handled;
+      }
+
+      if (_isBackKey(key)) {
+        Navigator.of(context).pop();
+        return KeyEventResult.handled;
+      }
+
+      return KeyEventResult.handled;
+    }
+
     // 2. When Bottom Controls Bar is Open
     if (_showBottomBar) {
       final items = _getControlItems();
@@ -532,6 +632,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
         setState(() {
           _focusedControlIndex = (_focusedControlIndex - 1 + items.length) % items.length;
         });
+        _scrollControlIntoView(_focusedControlIndex);
         _scheduleBottomBarHide();
         return KeyEventResult.handled;
       }
@@ -540,6 +641,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
         setState(() {
           _focusedControlIndex = (_focusedControlIndex + 1) % items.length;
         });
+        _scrollControlIntoView(_focusedControlIndex);
         _scheduleBottomBarHide();
         return KeyEventResult.handled;
       }
@@ -547,6 +649,9 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
       if (_isSelectKey(key)) {
         if (_focusedControlIndex >= 0 && _focusedControlIndex < items.length) {
           items[_focusedControlIndex].onTap();
+          if (_showBottomBar) {
+            _scheduleBottomBarHide();
+          }
         }
         return KeyEventResult.handled;
       }
@@ -564,12 +669,12 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
 
     // 3. Normal Clean Video Watching Mode
     if (isChannelUp) {
-      _prevChannel();
+      _nextChannel();
       return KeyEventResult.handled;
     }
 
     if (isChannelDown) {
-      _nextChannel();
+      _prevChannel();
       return KeyEventResult.handled;
     }
 
@@ -580,6 +685,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
         _showOsd = true;
         _focusedControlIndex = 0;
       });
+      _scrollControlIntoView(0);
       _scheduleBottomBarHide();
       return KeyEventResult.handled;
     }
@@ -595,21 +701,6 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
 
     // Back: Return to Channel Guide Home Screen
     if (_isBackKey(key)) {
-      if (_showQuickGuide) {
-        setState(() {
-          _showQuickGuide = false;
-        });
-        _focusNode.requestFocus();
-        _scheduleOsdHide();
-        return KeyEventResult.handled;
-      }
-      if (_showBottomBar) {
-        setState(() {
-          _showBottomBar = false;
-        });
-        _scheduleOsdHide();
-        return KeyEventResult.handled;
-      }
       Navigator.of(context).pop();
       return KeyEventResult.handled;
     }
@@ -627,6 +718,9 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
     _controller?.removeListener(_checkStreamHealth);
     _controller?.dispose();
     _focusNode.dispose();
+    _retryFocusNode.dispose();
+    _nextChannelFocusNode.dispose();
+    _controlBarScrollController.dispose();
     super.dispose();
   }
 
@@ -679,7 +773,10 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final channelIndex = widget.playlist.indexWhere((c) => c.id == _currentChannel.id) + 1;
+    final rawChannelIndex = widget.playlist.indexWhere((c) => c.id == _currentChannel.id);
+    final channelLabel = rawChannelIndex == -1
+        ? 'CH --'
+        : 'CH ${(rawChannelIndex + 1).toString().padLeft(2, '0')}';
 
     return PopScope(
       canPop: false,
@@ -689,6 +786,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
           setState(() {
             _showQuickGuide = false;
           });
+          _focusNode.requestFocus();
           _scheduleOsdHide();
           return;
         }
@@ -709,6 +807,14 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
         onKeyEvent: _handleKeyEvent,
         child: GestureDetector(
           onTap: () {
+            if (_showBottomBar) {
+              _bottomBarTimer?.cancel();
+              setState(() {
+                _showOsd = false;
+                _showBottomBar = false;
+              });
+              return;
+            }
             setState(() {
               _showOsd = !_showOsd;
             });
@@ -720,88 +826,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
               // 1. Fullscreen Video with Stretch & Fit support
               _buildVideo(),
 
-              // Top-Left Touch Back Button (Easy touch interface navigation)
-              if (_showOsd || _hasError)
-                Positioned(
-                  top: 28,
-                  left: 28,
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(24),
-                      onTap: () => Navigator.of(context).pop(),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.65),
-                          borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: Colors.white24, width: 1.2),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.4),
-                              blurRadius: 10,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        child: const Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.arrow_back_rounded, color: Colors.white, size: 22),
-                            SizedBox(width: 8),
-                            Text(
-                              'Guide',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: 0.5,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-
-              // 2. HUD Banner for Aspect Ratio / Mode changes
-              if (_hudMessage.isNotEmpty)
-                Positioned(
-                  top: 36,
-                  right: 36,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: Colors.black87,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: TVTheme.focusColor, width: 1.5),
-                      boxShadow: [
-                        BoxShadow(
-                          color: TVTheme.focusColor.withOpacity(0.3),
-                          blurRadius: 12,
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(_getScaleModeIcon(), color: TVTheme.focusColor, size: 20),
-                        const SizedBox(width: 8),
-                        Text(
-                          _hudMessage,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-
-              // 3. Netflix / Prime Video Style Loading Overlay
+              // 2. Netflix / Prime Video Style Loading Overlay
               if (_isLoading)
                 Container(
                   color: Colors.black87,
@@ -826,6 +851,12 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
                                 ? Image.asset(
                                     _currentChannel.logo,
                                     fit: BoxFit.contain,
+                                    errorBuilder: (context, error, stackTrace) =>
+                                        const Icon(
+                                      Icons.live_tv_rounded,
+                                      size: 42,
+                                      color: Colors.white70,
+                                    ),
                                   )
                                 : CachedNetworkImage(
                                     imageUrl: _currentChannel.logo,
@@ -842,14 +873,19 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
                                     ),
                                   ),
                           ),
-                        Text(
-                          _currentChannel.name,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.3,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 32),
+                          child: Text(
+                            _currentChannel.name,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 22,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.3,
+                            ),
                           ),
                         ),
                         const SizedBox(height: 22),
@@ -896,20 +932,25 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
                   ),
                 ),
 
-              // 3b. Subtle Mid-Playback Re-buffering Indicator
+              // 2b. Subtle Mid-Playback Re-buffering Indicator
               if (!_isLoading && !_hasError && _isBufferingMidPlayback)
-                const Center(
-                  child: SizedBox(
-                    width: 42,
-                    height: 42,
-                    child: CircularProgressIndicator(
+                Center(
+                  child: Container(
+                    width: 68,
+                    height: 68,
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.55),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const CircularProgressIndicator(
                       strokeWidth: 3.2,
                       color: TVTheme.focusColor,
                     ),
                   ),
                 ),
 
-              // 4. Stream Error State
+              // 3. Stream Error State
               if (_hasError)
                 Container(
                   color: Colors.black87,
@@ -943,27 +984,42 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             ElevatedButton.icon(
+                              focusNode: _retryFocusNode,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: TVTheme.focusColor,
                                 foregroundColor: Colors.black,
+                                side: _errorButtonIndex == 0
+                                    ? const BorderSide(color: Colors.white, width: 2.5)
+                                    : BorderSide.none,
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 20, vertical: 12),
                               ),
                               icon: const Icon(Icons.refresh),
                               label: const Text('Retry Stream'),
-                              onPressed: _startStream,
+                              onPressed: _retryStream,
                             ),
                             const SizedBox(width: 16),
                             OutlinedButton.icon(
+                              focusNode: _nextChannelFocusNode,
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: Colors.white,
-                                side: const BorderSide(color: Colors.white24),
+                                foregroundColor: _errorButtonIndex == 1
+                                    ? Colors.black
+                                    : Colors.white,
+                                backgroundColor: _errorButtonIndex == 1
+                                    ? TVTheme.focusColor
+                                    : Colors.transparent,
+                                side: _errorButtonIndex == 1
+                                    ? const BorderSide(color: Colors.white, width: 2.5)
+                                    : const BorderSide(color: Colors.white24),
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 20, vertical: 12),
                               ),
                               icon: const Icon(Icons.skip_next),
                               label: const Text('Next Channel'),
-                              onPressed: _nextChannel,
+                              onPressed: () {
+                                _focusNode.requestFocus();
+                                _nextChannel();
+                              },
                             ),
                           ],
                         ),
@@ -972,8 +1028,8 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
                   ),
                 ),
 
-              // 5. Leanback TV Player OSD & Bottom Controls Menu
-              if (_showOsd || _showBottomBar)
+              // 4. Leanback TV Player OSD & Bottom Controls Menu
+              if (!_isLoading && !_hasError && (_showOsd || _showBottomBar))
                 Positioned(
                   left: 0,
                   right: 0,
@@ -1011,7 +1067,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
                                 border: Border.all(color: TVTheme.focusColor),
                               ),
                               child: Text(
-                                'CH ${channelIndex.toString().padLeft(2, '0')}',
+                                channelLabel,
                                 style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.bold,
@@ -1081,7 +1137,7 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
                                             padding: const EdgeInsets.symmetric(
                                                 horizontal: 6, vertical: 2),
                                             decoration: BoxDecoration(
-                                              color: TVTheme.accentRed,
+                                              color: const Color(0xFFC62828),
                                               borderRadius: BorderRadius.circular(4),
                                             ),
                                             child: const Text(
@@ -1159,18 +1215,103 @@ class _TVPlayerScreenState extends State<TVPlayerScreen> {
                         if (_showBottomBar) ...[
                           const SizedBox(height: 14),
                           SingleChildScrollView(
+                            controller: _controlBarScrollController,
                             scrollDirection: Axis.horizontal,
                             child: Row(
                               children: [
                                 for (int i = 0; i < _getControlItems().length; i++)
-                                  _buildControlButton(
-                                    _getControlItems()[i],
-                                    isFocused: _focusedControlIndex == i,
+                                  KeyedSubtree(
+                                    key: _controlItemKeys.putIfAbsent(i, () => GlobalKey()),
+                                    child: _buildControlButton(
+                                      _getControlItems()[i],
+                                      isFocused: _focusedControlIndex == i,
+                                    ),
                                   ),
                               ],
                             ),
                           ),
                         ],
+                      ],
+                    ),
+                  ),
+                ),
+
+              // 5. Top-Left Touch Back Button (on top of loading/error overlays)
+              if (_showOsd || _hasError)
+                Positioned(
+                  top: 28,
+                  left: 28,
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(24),
+                      onTap: () => Navigator.of(context).pop(),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.65),
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: Colors.white24, width: 1.2),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.4),
+                              blurRadius: 10,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.arrow_back_rounded, color: Colors.white, size: 22),
+                            SizedBox(width: 8),
+                            Text(
+                              'Guide',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+              // 5b. HUD Banner for Aspect Ratio / Mode changes (on top of loading/error overlays)
+              if (_hudMessage.isNotEmpty)
+                Positioned(
+                  top: 36,
+                  right: 36,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.black87,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: TVTheme.focusColor, width: 1.5),
+                      boxShadow: [
+                        BoxShadow(
+                          color: TVTheme.focusColor.withOpacity(0.3),
+                          blurRadius: 12,
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(_getScaleModeIcon(), color: TVTheme.focusColor, size: 20),
+                        const SizedBox(width: 8),
+                        Text(
+                          _hudMessage,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
                       ],
                     ),
                   ),

@@ -80,80 +80,93 @@ class TVSidebarState extends State<TVSidebar> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Launcher Brand Header (Free-My-TV inspired)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 24, 20, 18),
-            child: Row(
-              children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF0284C7), Color(0xFF38BDF8)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
+          SizedBox(
+            height: 75,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF0284C7), Color(0xFF38BDF8)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: TVTheme.focusColor.withOpacity(0.35),
+                          blurRadius: 14,
+                          offset: const Offset(0, 4),
+                        )
+                      ],
                     ),
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: TVTheme.focusColor.withOpacity(0.35),
-                        blurRadius: 14,
-                        offset: const Offset(0, 4),
-                      )
-                    ],
-                  ),
-                  child: const Center(
-                    child: Icon(
-                      Icons.tv_rounded,
-                      color: Colors.white,
-                      size: 24,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'ASP TV',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w900,
+                    child: const Center(
+                      child: Icon(
+                        Icons.tv_rounded,
                         color: Colors.white,
-                        letterSpacing: 1.2,
+                        size: 24,
                       ),
                     ),
-                    Row(
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          width: 6,
-                          height: 6,
-                          decoration: BoxDecoration(
-                            color: TVTheme.liveGreen,
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: TVTheme.liveGreen.withOpacity(0.8),
-                                blurRadius: 6,
-                                spreadRadius: 1,
-                              )
-                            ],
+                        const Text(
+                          'ASP TV',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                            letterSpacing: 1.2,
                           ),
                         ),
-                        const SizedBox(width: 5),
-                        const Text(
-                          'Live TV Launcher',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: TVTheme.textSecondary,
-                            fontWeight: FontWeight.w500,
-                          ),
+                        Row(
+                          children: [
+                            Container(
+                              width: 6,
+                              height: 6,
+                              decoration: BoxDecoration(
+                                color: TVTheme.liveGreen,
+                                shape: BoxShape.circle,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: TVTheme.liveGreen.withOpacity(0.8),
+                                    blurRadius: 6,
+                                    spreadRadius: 1,
+                                  )
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 5),
+                            const Flexible(
+                              child: Text(
+                                'Live TV Launcher',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: TVTheme.textSecondary,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                  ],
-                ),
-              ],
+                  ),
+                ],
+              ),
             ),
           ),
           const Divider(color: Colors.white10, height: 1),
@@ -161,7 +174,7 @@ class TVSidebarState extends State<TVSidebar> {
           // Categories & Language List with Expandable Genres
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -411,7 +424,7 @@ class _TVSidebarItemState extends State<_TVSidebarItem> {
                   child: Text(
                     '${widget.category.count}',
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold,
                       color: _isFocused ? Colors.black87 : TVTheme.textMuted,
                     ),
@@ -571,7 +584,7 @@ class _TVGenreItemState extends State<_TVGenreItem> {
                   child: Text(
                     '${widget.genre.count}',
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold,
                       color: _isFocused ? Colors.black87 : TVTheme.textMuted,
                     ),

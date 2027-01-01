@@ -68,52 +68,141 @@ class EpgService with ChangeNotifier {
     notifyListeners();
   }
 
+  String _decodeXmlEntities(String input) {
+    return input
+        .replaceAll('&lt;', '<')
+        .replaceAll('&gt;', '>')
+        .replaceAll('&quot;', '"')
+        .replaceAll('&apos;', "'")
+        .replaceAll('&#39;', "'")
+        .replaceAll('&#x27;', "'")
+        .replaceAll('&#X27;', "'")
+        .replaceAll('&amp;', '&');
+  }
+
+  String? _extractXmlAttribute(String attrs, String name) {
+    final match = RegExp(
+      '\\b$name\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')',
+      caseSensitive: false,
+    ).firstMatch(attrs);
+    return (match?.group(1) ?? match?.group(2))?.trim();
+  }
+
   void _parseXmltvContent(String xml) {
-    // Fast regex parser for <programme start="..." stop="..." channel="...">
-    final regExp = RegExp(
-      r'<programme\s+start="([^"]+)"\s+stop="([^"]+)"\s+channel="([^"]+)"[^>]*>[\s\S]*?<title[^>]*>([\s\S]*?)<\/title>[\s\S]*?(?:<desc[^>]*>([\s\S]*?)<\/desc>)?[\s\S]*?<\/programme>',
-      multiLine: true,
+    final programmeRegExp = RegExp(
+      r'<programme\b([^>]*)>([\s\S]*?)<\/programme>',
+      caseSensitive: false,
+    );
+    final titleRegExp = RegExp(
+      r'<title\b[^>]*>([\s\S]*?)<\/title>',
+      caseSensitive: false,
+    );
+    final descRegExp = RegExp(
+      r'<desc\b[^>]*>([\s\S]*?)<\/desc>',
+      caseSensitive: false,
     );
 
-    final matches = regExp.allMatches(xml);
-    for (final m in matches) {
-      final startRaw = m.group(1)?.trim();
-      final stopRaw = m.group(2)?.trim();
-      final channelId = m.group(3)?.trim();
-      final title = m.group(4)?.trim();
-      final desc = m.group(5)?.trim() ?? '';
+    final pruneCutoff = DateTime.now().subtract(const Duration(hours: 6));
+    final touchedKeys = <String>{};
 
-      if (startRaw != null && stopRaw != null && channelId != null && title != null) {
-        final start = _parseXmltvDate(startRaw);
-        final stop = _parseXmltvDate(stopRaw);
-        if (start != null && stop != null) {
-          final prog = EpgProgram(
-            channelId: channelId,
-            title: title,
-            description: desc,
-            start: start,
-            stop: stop,
-          );
-          final key = _normalizeKey(channelId);
-          _channelPrograms.putIfAbsent(key, () => []).add(prog);
+    for (final m in programmeRegExp.allMatches(xml)) {
+      final attrs = m.group(1) ?? '';
+      final body = m.group(2) ?? '';
+
+      final startRaw = _extractXmlAttribute(attrs, 'start');
+      final stopRaw = _extractXmlAttribute(attrs, 'stop');
+      final channelId = _extractXmlAttribute(attrs, 'channel');
+      final titleMatch = titleRegExp.firstMatch(body);
+      final titleRaw = titleMatch?.group(1)?.trim();
+
+      if (startRaw == null ||
+          stopRaw == null ||
+          channelId == null ||
+          channelId.isEmpty ||
+          titleRaw == null ||
+          titleRaw.isEmpty) {
+        continue;
+      }
+
+      final start = _parseXmltvDate(startRaw);
+      final stop = _parseXmltvDate(stopRaw);
+      if (start == null || stop == null || !stop.isAfter(start)) continue;
+      if (stop.isBefore(pruneCutoff)) continue;
+
+      final descMatch = descRegExp.firstMatch(body);
+      final descRaw = descMatch?.group(1)?.trim() ?? '';
+
+      final title = _decodeXmlEntities(titleRaw);
+      final desc = _decodeXmlEntities(descRaw);
+
+      final prog = EpgProgram(
+        channelId: channelId,
+        title: title,
+        description: desc,
+        start: start,
+        stop: stop,
+      );
+      final key = _normalizeKey(channelId);
+      _channelPrograms.putIfAbsent(key, () => []).add(prog);
+      touchedKeys.add(key);
+    }
+
+    // Prune stale entries (>6h ended), sort by start, and deduplicate (start, title)
+    for (final key in touchedKeys) {
+      final list = _channelPrograms[key];
+      if (list == null) continue;
+      list.removeWhere((p) => p.stop.isBefore(pruneCutoff));
+      list.sort((a, b) => a.start.compareTo(b.start));
+
+      final seen = <String>{};
+      final deduped = <EpgProgram>[];
+      for (final p in list) {
+        final sig = '${p.start.millisecondsSinceEpoch}|${p.title}';
+        if (seen.add(sig)) {
+          deduped.add(p);
         }
       }
+      _channelPrograms[key] = deduped;
     }
   }
 
   DateTime? _parseXmltvDate(String raw) {
-    // Format: YYYYMMDDHHMMSS +0000 or YYYYMMDDHHMMSS +0530
+    // Format: YYYYMMDDHHMMSS +0000, YYYYMMDDHHMMSS +0530, YYYYMMDDHHMMSS-0500, or YYYYMMDDHHMMSS Z
     try {
-      final cleaned = raw.split(' ')[0];
-      if (cleaned.length >= 14) {
-        final y = int.parse(cleaned.substring(0, 4));
-        final m = int.parse(cleaned.substring(4, 6));
-        final d = int.parse(cleaned.substring(6, 8));
-        final h = int.parse(cleaned.substring(8, 10));
-        final min = int.parse(cleaned.substring(10, 12));
-        final s = int.parse(cleaned.substring(12, 14));
+      final trimmed = raw.trim();
+      final match = RegExp(
+        r'^(\d{14})\s*([+-]\d{4}|Z)?',
+        caseSensitive: false,
+      ).firstMatch(trimmed);
+      if (match == null) return null;
+
+      final datePart = match.group(1)!;
+      final offsetPart = match.group(2);
+
+      final y = int.parse(datePart.substring(0, 4));
+      final m = int.parse(datePart.substring(4, 6));
+      final d = int.parse(datePart.substring(6, 8));
+      final h = int.parse(datePart.substring(8, 10));
+      final min = int.parse(datePart.substring(10, 12));
+      final s = int.parse(datePart.substring(12, 14));
+
+      if (offsetPart == null || offsetPart.isEmpty) {
         return DateTime(y, m, d, h, min, s);
       }
+
+      final baseUtc = DateTime.utc(y, m, d, h, min, s);
+      if (offsetPart.toUpperCase() == 'Z') {
+        return baseUtc.toLocal();
+      }
+
+      final sign = offsetPart[0] == '-' ? -1 : 1;
+      final offsetHours = int.parse(offsetPart.substring(1, 3));
+      final offsetMins = int.parse(offsetPart.substring(3, 5));
+      final offsetDuration = Duration(hours: offsetHours, minutes: offsetMins);
+      final utc = sign > 0
+          ? baseUtc.subtract(offsetDuration)
+          : baseUtc.add(offsetDuration);
+      return utc.toLocal();
     } catch (_) {}
     return null;
   }
@@ -162,8 +251,11 @@ class EpgService with ChangeNotifier {
 
   EpgProgram _getFallbackProgram(Channel channel, {required bool isCurrent}) {
     final now = DateTime.now();
-    final hour = isCurrent ? now.hour : (now.hour + 1) % 24;
-    final start = DateTime(now.year, now.month, now.day, hour, 0);
+    final currentSlotStart = DateTime(now.year, now.month, now.day, now.hour, 0);
+    final start = isCurrent
+        ? currentSlotStart
+        : currentSlotStart.add(const Duration(hours: 1));
+    final hour = start.hour;
     final stop = start.add(const Duration(hours: 1));
 
     String title;

@@ -20,6 +20,20 @@ class ChannelService with ChangeNotifier {
   String _selectedCategory = 'all';
   String _searchQuery = '';
   bool _isLoading = true;
+  bool _disposed = false;
+
+  @override
+  void notifyListeners() {
+    if (!_disposed) {
+      super.notifyListeners();
+    }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
 
   List<Channel> get allChannels => _allChannels;
   String get selectedLanguage => _selectedLanguage;
@@ -79,6 +93,19 @@ class ChannelService with ChangeNotifier {
         return ch;
       }).toList();
 
+      // Prune stale favorite and recent IDs no longer in the catalog
+      final validIds = _allChannels.map((c) => c.id).toSet();
+      final prevFavCount = _favoriteIds.length;
+      _favoriteIds.removeWhere((id) => !validIds.contains(id));
+      final prevRecentCount = _recentChannelIds.length;
+      _recentChannelIds.removeWhere((id) => !validIds.contains(id));
+      if (_favoriteIds.length != prevFavCount) {
+        await prefs.setStringList(_favoritesKey, _favoriteIds.toList());
+      }
+      if (_recentChannelIds.length != prevRecentCount) {
+        await prefs.setStringList(_recentChannelsKey, _recentChannelIds);
+      }
+
       _isLoading = false;
       notifyListeners();
 
@@ -91,20 +118,37 @@ class ChannelService with ChangeNotifier {
     }
   }
 
+  String _normalizeStreamUrl(String url) {
+    final trimmed = url.trim();
+    return trimmed.endsWith('/')
+        ? trimmed.substring(0, trimmed.length - 1)
+        : trimmed;
+  }
+
+  bool _isValidHttpUrl(String url) {
+    final uri = Uri.tryParse(url);
+    return uri != null &&
+        (uri.scheme == 'http' || uri.scheme == 'https') &&
+        uri.host.isNotEmpty;
+  }
+
   void _fetchRemoteUpdatesInBackground() async {
     try {
       final res = await http
           .get(Uri.parse(_remoteCatalogUrl))
           .timeout(const Duration(seconds: 8));
+      if (_disposed) return;
       if (res.statusCode == 200) {
         // Parse updated stream URLs for matching channels
         final lines = res.body.split('\n');
         final Map<String, List<String>> freshStreams = {};
+        final Map<String, Set<String>> freshNormalized = {};
         String? curTvgId;
 
         for (final line in lines) {
           final trimmed = line.trim();
           if (trimmed.startsWith('#EXTINF:')) {
+            curTvgId = null;
             final match = RegExp(r'tvg-id="([^"]+)"').firstMatch(trimmed);
             if (match != null) {
               final rawId = match.group(1)!;
@@ -113,9 +157,12 @@ class ChannelService with ChangeNotifier {
           } else if (trimmed.isNotEmpty &&
               !trimmed.startsWith('#') &&
               curTvgId != null) {
-            freshStreams.putIfAbsent(curTvgId, () => []);
-            if (!freshStreams[curTvgId]!.contains(trimmed)) {
-              freshStreams[curTvgId]!.add(trimmed);
+            if (_isValidHttpUrl(trimmed)) {
+              final norm = _normalizeStreamUrl(trimmed);
+              final seenSet = freshNormalized.putIfAbsent(curTvgId, () => {});
+              if (seenSet.add(norm)) {
+                freshStreams.putIfAbsent(curTvgId, () => []).add(trimmed);
+              }
             }
             curTvgId = null;
           }
@@ -125,9 +172,12 @@ class ChannelService with ChangeNotifier {
         bool hasUpdates = false;
         for (var ch in _allChannels) {
           if (freshStreams.containsKey(ch.id)) {
+            final existingNorm =
+                ch.streams.map(_normalizeStreamUrl).toSet();
             final fresh = freshStreams[ch.id]!;
             for (final s in fresh) {
-              if (!ch.streams.contains(s)) {
+              final norm = _normalizeStreamUrl(s);
+              if (existingNorm.add(norm)) {
                 ch.streams.add(s);
                 hasUpdates = true;
               }
@@ -216,7 +266,7 @@ class ChannelService with ChangeNotifier {
           c.category.toLowerCase() == 'infotainment' &&
           (c.languageCode == 'hin' || c.languageCode == 'eng' || c.languageCode == 'mar')
       ).toList();
-    } else if (_selectedLanguage != 'all') {
+    } else if (_selectedLanguage != 'all' && _selectedLanguage != 'discover') {
       list = list.where((c) => c.languageCode == _selectedLanguage).toList();
     }
 
@@ -254,7 +304,22 @@ class ChannelService with ChangeNotifier {
       List<GenreCategory> genres = [];
 
       if (cat.code == 'discover') {
-        count = _allChannels.where((c) => EpgService.instance.getCurrentProgram(c) != null).length;
+        final discoverIds = <String>{
+          ...recentChannels.take(10).map((c) => c.id),
+          ..._allChannels
+              .where((c) =>
+                  c.category != 'news' &&
+                  EpgService.instance.getCurrentProgram(c) != null)
+              .take(12)
+              .map((c) => c.id),
+          ..._allChannels
+              .where((c) =>
+                  c.category == 'news' &&
+                  EpgService.instance.getCurrentProgram(c) != null)
+              .take(12)
+              .map((c) => c.id),
+        };
+        count = discoverIds.length;
       } else if (cat.code == 'all') {
         count = _allChannels.length;
       } else if (cat.code == 'fav') {

@@ -62,9 +62,19 @@ class _TVChannelCardState extends State<TVChannelCard> {
       _effectiveFocusNode.addListener(_handleFocusChange);
       _isFocused = _effectiveFocusNode.hasFocus;
     }
+    if (widget.channel.id != oldWidget.channel.id) {
+      _longPressTimer?.cancel();
+      _isSelectKeyDown = false;
+      _longPressTriggered = false;
+    }
   }
 
   void _handleFocusChange() {
+    if (!_effectiveFocusNode.hasFocus) {
+      _longPressTimer?.cancel();
+      _isSelectKeyDown = false;
+      _longPressTriggered = false;
+    }
     if (mounted && _isFocused != _effectiveFocusNode.hasFocus) {
       setState(() {
         _isFocused = _effectiveFocusNode.hasFocus;
@@ -115,6 +125,7 @@ class _TVChannelCardState extends State<TVChannelCard> {
 
   void _onKeyUp(LogicalKeyboardKey key) {
     if (!_isSelectKey(key)) return;
+    if (!_isSelectKeyDown) return;
     _isSelectKeyDown = false;
     if (_longPressTimer != null && _longPressTimer!.isActive) {
       _longPressTimer!.cancel();
@@ -151,7 +162,7 @@ class _TVChannelCardState extends State<TVChannelCard> {
             Expanded(
               child: Text(
                 widget.channel.isFavorite
-                    ? '⭐ Added "${widget.channel.name}" to Favorites'
+                    ? 'Added "${widget.channel.name}" to Favorites'
                     : 'Removed "${widget.channel.name}" from Favorites',
                 style: const TextStyle(
                   fontSize: 14,

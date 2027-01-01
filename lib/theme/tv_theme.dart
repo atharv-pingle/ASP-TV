@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// TVTheme inspired by Free-My-TV dark launcher aesthetic:
-/// Deep OLED charcoal (#0B0B0D), frosted glass surfaces (#1B1C22),
+/// Deep OLED charcoal (#0B0B0D), frosted glass surfaces (#181A20),
 /// crisp off-white typography (#F5F5F7), Apple-style emerald live indicators (#30D158),
 /// and luminous high-contrast remote focus rings.
 class TVTheme {
@@ -9,8 +9,8 @@ class TVTheme {
   static const Color background = Color(0xFF0B0B0D);
   static const Color backgroundSecondary = Color(0xFF141519);
   static const Color sidebarBackground = Color(0xFF111216);
-  static const Color cardBackground = Color(0xFF1B1C22);
-  static const Color cardFocusBackground = Color(0xFF282932);
+  static const Color cardBackground = Color(0xFF181A20);
+  static const Color cardFocusBackground = Color(0xFF24262F);
   
   // Accents & Indicators
   static const Color focusColor = Color(0xFF38BDF8); // Electric sky cyan
